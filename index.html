@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trip Together</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5ead8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trip Together">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>html,body{height:100%;background:#f5ead8}.tt-app *{-webkit-tap-highlight-color:transparent}.tt-app button{touch-action:manipulation}</style>
+<script src="assets/react.js"></script>
+<script src="assets/react-dom.js"></script>
+<script src="config.js"></script>
+<script src="assets/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>/* Organic — design-system tokens and component classes. This file is the source of truth for the system's look; retune it here and see readme.md. */
+/**/
+/* latin-ext */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/caprasimo-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Caprasimo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/caprasimo.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/figtree-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/figtree.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/figtree-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/figtree.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/figtree-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/figtree.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**/
+
+:root {
+  --color-bg: #f5ead8;
+  --color-surface: #ebddc5;
+  --color-text: #201e1d;
+  --color-accent: #c67139;
+  --color-accent-2: #7a8a5e;
+  --color-divider: color-mix(in srgb, #201e1d 16%, transparent);
+
+  /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
+     same step of any role matches the others in visual value. */
+  --color-neutral-100: #f9f4ed;
+  --color-neutral-200: #eee7db;
+  --color-neutral-300: #dcd3c4;
+  --color-neutral-400: #c0b6a5;
+  --color-neutral-500: #a19786;
+  --color-neutral-600: #82796a;
+  --color-neutral-700: #645c50;
+  --color-neutral-800: #474238;
+  --color-neutral-900: #2e2b25;
+
+  --color-accent-100: #fff2eb;
+  --color-accent-200: #ffe1d0;
+  --color-accent-300: #ffc6a5;
+  --color-accent-400: #f6a06b;
+  --color-accent-500: #d67f48;
+  --color-accent-600: #b2622d;
+  --color-accent-700: #8c491a;
+  --color-accent-800: #643312;
+  --color-accent-900: #402310;
+
+  --color-accent-2-100: #f0fae1;
+  --color-accent-2-200: #e1eecc;
+  --color-accent-2-300: #ccdbb2;
+  --color-accent-2-400: #aebf92;
+  --color-accent-2-500: #8fa073;
+  --color-accent-2-600: #728157;
+  --color-accent-2-700: #56633f;
+  --color-accent-2-800: #3d472b;
+  --color-accent-2-900: #272e1b;
+
+  --font-heading: "Caprasimo", system-ui, sans-serif;
+  --font-heading-weight: 400;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  --space-1: 4.4px;
+  --space-2: 8.8px;
+  --space-3: 13.2px;
+  --space-4: 17.6px;
+  --space-6: 26.4px;
+  --space-8: 35.2px;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+
+  /* Elevation — derived from the ground: soft ink-tinted shadows on a
+     light theme, a hairline edge + ambient darkness on a dark one. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2e2b25 14%, transparent);
+  --shadow-md: 0 3px 10px color-mix(in srgb, #2e2b25 16%, transparent);
+  --shadow-lg: 0 12px 32px color-mix(in srgb, #2e2b25 22%, transparent);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+
+.washed{filter:saturate(0.6) contrast(0.85) brightness(1.1) opacity(0.94)}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Components — built with the tokens above. Plain CSS
+   on plain HTML: no JavaScript, no build step. Each class is documented in
+   readme.md and demonstrated in foundations/ and components/.
+   ══════════════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-size: 15px; line-height: 1.55; font-weight: 400; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 var(--space-2);
+}
+h1 { font-size: 42px; }
+h2 { font-size: 32px; }
+h3 { font-size: 25px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h6 { font-size: 13px; }
+h6 { letter-spacing: 0.08em; text-transform: uppercase; }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; }
+figure { margin: 0; }
+figcaption {
+  font-size: 11px; margin-top: var(--space-1);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+
+/* — rules — */
+.hr {
+  height: 1px; border: 0; margin: var(--space-4) 0;
+  background: var(--color-divider);
+}
+
+/* — buttons — */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 14px; line-height: 1.2; color: var(--color-text); /* matches the .input's 14px —
+     the pair sits side by side in sign-up rows */
+  background: transparent; border: 1px solid transparent;
+  padding: var(--space-2) calc(var(--space-3) * 1.2);
+  border-radius: var(--radius-md);
+}
+.btn svg { display: block; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); color: var(--color-bg); }
+.btn-primary:hover { background: var(--color-accent-600); }
+.btn-primary:active { background: var(--color-accent-700); }
+.btn-secondary { border-color: var(--color-divider); }
+.btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.btn-secondary:active { background: color-mix(in srgb, var(--color-text) 14%, transparent); }
+.btn-ghost { color: var(--color-accent); padding-inline: var(--space-1); }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
+.btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-block { width: 100%; margin-top: var(--space-2); }
+
+/* — forms — */
+.field > label {
+  display: block; font-size: 12px; margin-bottom: 5px;
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
+}
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
+  font-size: 14px; color: var(--color-text); caret-color: var(--color-accent);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.input:hover { border-color: color-mix(in srgb, var(--color-text) 45%, transparent); }
+.input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
+textarea.input { min-height: 90px; resize: vertical; }
+.radio { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.radio input, .seg-opt input {
+  position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none;
+}
+.radio .dot {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  border: 1.5px solid var(--color-divider);
+}
+.radio:hover .dot { border-color: var(--color-accent); }
+.radio input:checked + .dot {
+  border-color: var(--color-accent); background: var(--color-accent);
+  box-shadow: inset 0 0 0 4px var(--color-bg);
+}
+.radio input:focus-visible + .dot { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg {
+  display: inline-flex; overflow: hidden;
+  border: 1px solid var(--color-divider); border-radius: var(--radius-md);
+}
+.seg-opt {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; font-size: 13px; cursor: pointer;
+}
+.seg-opt + .seg-opt { border-left: 1px solid var(--color-divider); }
+.seg-opt:has(input:checked) { background: var(--color-accent); color: var(--color-bg); }
+.seg-opt:not(:has(input:checked)):hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
+.seg-opt:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+
+/* — cards — */
+.card {
+  display: flex; flex-direction: column; gap: var(--space-2);
+  padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent); }
+.card-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 17px; line-height: 1.2;
+}
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+}
+.elev-sm { box-shadow: var(--shadow-sm); }
+.elev-md { box-shadow: var(--shadow-md); }
+.elev-lg { box-shadow: var(--shadow-lg); }
+
+/* — tags — */
+.tag {
+  display: inline-flex; align-items: center; font-size: 11px;
+  letter-spacing: 0.02em; padding: 3px 10px;
+  border-radius: calc(var(--radius-md) * 0.75);
+}
+.tag-accent { background: var(--color-accent-100); color: var(--color-accent-800); }
+.tag-accent-2 { background: var(--color-accent-2-100); color: var(--color-accent-2-800); }
+.tag-neutral { background: var(--color-neutral-100); color: var(--color-neutral-800); }
+.tag-outline { border: 1px solid var(--color-accent); color: var(--color-accent); }
+
+/* — navigation — */
+.nav {
+  display: flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
+}
+.nav-brand {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; margin-right: auto;
+}
+.nav a { color: inherit; text-decoration: none; font-size: 14px; }
+.nav a:hover, .nav a[aria-current='page'] { color: var(--color-accent); }
+
+/* — tables — */
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  padding: var(--space-2); border-bottom: 1px solid var(--color-divider);
+}
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.table tbody tr:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
+
+/* — dialog — */
+.dialog-backdrop {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--color-neutral-900) 50%, transparent);
+}
+.dialog {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4); border-radius: var(--radius-lg);
+  background: var(--color-surface); box-shadow: var(--shadow-lg);
+}
+.dialog-title {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px;
+}
+.dialog-body { font-size: 14px; opacity: 0.85; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* — rounded frame: everything softens, small controls go pill — */
+.card, .dialog { border-radius: calc(var(--radius-lg) * 1.15); }
+.btn, .tag, .seg, .input { border-radius: 999px; }
+.input { padding-inline: 14px; }
+
+</style>
+<script src="assets/lucide.js"></script>
+<script src="assets/qrcode.js"></script>
+<script src="assets/map.js"></script>
+<style>body{margin:0;background:#f5ead8;overscroll-behavior:none}a{color:#8c491a}a:hover{color:#643312}input::placeholder{color:#82796a}@keyframes ttspin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div class="tt-app" style="position:fixed;inset:0;display:flex;justify-content:center;background:var(--color-bg);font-family:var(--font-body);color:var(--color-text);padding-top:env(safe-area-inset-top)">
+<div style="position:relative;width:100%;max-width:480px;height:100%;overflow:hidden">
+
+<sc-if value="{{ isWelcome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="01 Welcome" style="position:absolute;inset:0;display:flex;flex-direction:column;padding:60px 28px calc(24px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto">
+<div style="position:absolute;width:360px;height:360px;border-radius:50%;background:var(--color-accent-300);top:-110px;right:-150px"></div>
+<div style="position:absolute;width:190px;height:190px;border-radius:50%;background:var(--color-accent-2-300);top:170px;right:-60px"></div>
+<div style="position:absolute;width:110px;height:110px;border-radius:50%;background:var(--color-accent-200);bottom:250px;left:-36px"></div>
+<div style="position:relative;width:58px;height:58px;border-radius:50%;background:var(--color-text);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-size:26px">{{ ic.Plane }}</div>
+<h1 style="position:relative;font-size:56px;line-height:.98;margin:26px 0 16px">Trip<br>Together</h1>
+<p style="position:relative;font-size:17px;max-width:280px;color:var(--color-neutral-800);text-wrap:pretty">Plan the days, split the bills, and keep the whole group on the same page.</p>
+<div style="flex:1"></div>
+<div style="position:relative;background:var(--color-surface);border-radius:32px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+<span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700);font-weight:700">You’re invited</span>
+<div style="font-family:var(--font-heading);font-size:22px;line-height:1.15">{{ tripName }}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="font-size:14px;color:var(--color-neutral-700)">{{ range }}</span>
+</div>
+</div>
+<input value="{{ f.pin }}" sc-camel-on-change="{{ on.pin }}" type="password" inputmode="numeric" autocomplete="off" placeholder="Trip PIN" aria-label="Trip PIN" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0;position:relative;flex:none;margin-bottom:10px;text-align:center">
+<button sc-camel-on-click="{{ join }}" style="position:relative;flex:none;height:58px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:19px;cursor:pointer;box-shadow:var(--shadow-md)">{{ joinLabel }}</button>
+<div style="position:relative;text-align:center;font-size:13px;color:var(--color-neutral-700);margin-top:12px">No account needed — ask your organizer for the PIN</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="02 Who are you" style="position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 22px calc(20px + env(safe-area-inset-bottom));overflow-y:auto">
+<button sc-camel-on-click="{{ goWelcome }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--color-surface);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" style-hover="background:var(--color-neutral-300)">{{ ic.ChevronLeft }}</button>
+<h2 style="font-size:36px;margin:22px 0 6px">Who are you?</h2>
+<p style="font-size:15px;color:var(--color-neutral-700);margin:0 0 18px">Tap your name, or add yourself below.</p>
+<div style="flex:1;overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding-bottom:12px">
+<sc-for list="{{ pickList }}" as="p" hint-placeholder-count="14">
+<button sc-camel-on-click="{{ p.pick }}" style="display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;min-height:52px;border-radius:999px;font:inherit;color:var(--color-text);cursor:pointer;text-align:left;background:{{ p.bg }};border:2px solid {{ p.border }}">
+<span style="width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:{{ p.avBg }};color:{{ p.avFg }}">{{ p.ini }}</span>
+<span style="font-weight:600;font-size:15px">{{ p.name }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;margin:8px 0">
+<input value="{{ f.newName }}" sc-camel-on-change="{{ on.newName }}" maxlength="30" placeholder="New here? Your nickname" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0;flex:1">
+<button sc-camel-on-click="{{ addMe }}" style="flex:none;height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--color-text);color:var(--color-bg);font-family:var(--font-heading);font-size:15px;cursor:pointer">Add me</button>
+</div>
+<button sc-camel-on-click="{{ pickContinue }}" style="flex:none;height:56px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:18px;cursor:pointer;opacity:{{ pickOpacity }}" style-hover="background:var(--color-accent-600)">{{ pickCta }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="03 Profile check" style="position:absolute;inset:0;display:flex;flex-direction:column;padding:16px 22px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;gap:14px">
+<button sc-camel-on-click="{{ goPickBack }}" style="width:44px;height:44px;border-radius:50%;border:0;background:var(--color-surface);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer">{{ ic.ChevronLeft }}</button>
+<div style="display:flex;align-items:center;gap:14px;margin-top:6px">
+<span style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:28px;background:{{ meAv.avBg }};color:{{ meAv.avFg }}">{{ meAv.ini }}</span>
+<h2 style="font-size:34px;margin:0">Hi {{ meName }}!</h2>
+</div>
+<p style="font-size:15px;color:var(--color-neutral-700);margin:0">Check your details so friends can pay you back with PromptPay.</p>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-neutral-700)">Full name (ชื่อ-นามสกุล)
+<input value="{{ f.th }}" sc-camel-on-change="{{ on.th }}" lang="th" style="height:50px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-neutral-700)">Phone number (PromptPay)
+<input value="{{ f.phone }}" sc-camel-on-change="{{ on.phone }}" type="tel" placeholder="08x-xxx-xxxx" style="height:50px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)"></label>
+<label style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:28px;border:2px dashed var(--color-neutral-400);cursor:pointer">
+<span style="width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">{{ ic.QrCode }}</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600">{{ qrLabel }}</span><span style="font-size:13px;color:var(--color-neutral-700)">Optional — we also make one from your phone number</span></span>
+<input type="file" accept="image/*" sc-camel-on-change="{{ pickQr }}" style="position:absolute;width:1px;height:1px;opacity:0">
+</label>
+<div style="flex:1"></div>
+<button sc-camel-on-click="{{ finishOnboarding }}" style="height:56px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:18px;cursor:pointer" style-hover="background:var(--color-accent-600)">That’s me, let’s go</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="04 My Trips" style="position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:14px 0 calc(32px + env(safe-area-inset-bottom))">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;padding:6px 22px 14px">
+<div><div style="font-size:15px;color:var(--color-neutral-700)">Hi {{ meName }}</div><h1 style="font-size:34px;margin:2px 0 0">Where to next?</h1></div>
+<button sc-camel-on-click="{{ openProfile }}" style="width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-family:var(--font-heading);font-size:20px;background:{{ meAv.avBg }};color:{{ meAv.avFg }}">{{ meAv.ini }}</button>
+</div>
+
+<button sc-camel-on-click="{{ openTrip }}" style="position:relative;display:flex;flex-direction:column;gap:6px;width:calc(100% - 32px);margin:0 16px;padding:22px 22px 20px;border:0;border-radius:38px;background:var(--color-accent-700);color:var(--color-neutral-100);text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:var(--shadow-md)" style-hover="background:var(--color-accent-800)">
+<div style="position:absolute;width:220px;height:220px;border-radius:50%;background:var(--color-accent-600);top:-70px;right:-60px"></div>
+<div style="position:absolute;width:90px;height:90px;border-radius:50%;background:var(--color-accent-500);top:90px;right:70px;opacity:.7"></div>
+<span style="position:relative;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:999px;background:var(--color-accent-100);color:var(--color-accent-800)">Next trip</span>
+<span style="position:relative;font-family:var(--font-heading);font-size:30px;line-height:1.1;margin-top:4px">{{ tripName }}</span>
+<span style="position:relative;display:flex;gap:14px;font-size:14px;align-items:center"><span style="display:flex;gap:6px;align-items:center">{{ ic.CalendarDays }} {{ range }}</span><span style="display:flex;gap:6px;align-items:center">{{ ic.Users }} {{ travelers }}</span></span>
+<span style="position:relative;display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-family:var(--font-heading);font-size:58px;line-height:.9">{{ countNum }}</span><span style="font-size:15px">{{ countLabel }}</span></span>
+<span style="width:46px;height:46px;border-radius:50%;background:var(--color-neutral-100);color:var(--color-accent-800);display:flex;align-items:center;justify-content:center;font-size:20px">{{ ic.ArrowRight }}</span>
+</span>
+</button>
+
+<div style="margin:16px 16px 0;padding:16px 14px 14px;border-radius:34px;background:var(--color-surface)">
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 6px 8px"><span style="font-family:var(--font-heading);font-size:19px">Your travel map</span><span style="font-size:13px;color:var(--color-neutral-700)">Tap a country</span></div>
+{{ mapEl }}
+<div style="display:flex;gap:16px;align-items:center;font-size:13px;padding:8px 6px 0;color:var(--color-neutral-800)">
+<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:var(--color-accent-2)"></span>Visited ({{ visitedCount }})</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:10px;height:10px;border-radius:50%;background:var(--color-accent)"></span>Upcoming (1)</span>
+</div>
+<sc-if value="{{ hasSelC }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:24px;background:var(--color-bg)">
+<span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:700">{{ selC.name }}</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ selC.info }}</span></span>
+<sc-if value="{{ selC.canMark }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ selC.toggle }}" style="flex:none;padding:8px 14px;border-radius:999px;border:0;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--color-accent-2-200);color:var(--color-accent-2-900)">{{ selC.btn }}</button></sc-if>
+</div>
+</sc-if>
+</div>
+
+<button sc-camel-on-click="{{ openSummary }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer;width:calc(100% - 44px);margin:16px 22px 0">{{ ic.Share2 }} Share trip summary</button>
+<button sc-camel-on-click="{{ leave }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer;width:100%;margin-top:16px">Sign out of this trip</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrip }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="05 Trip" style="position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:8px 0 calc(180px + env(safe-area-inset-bottom))">
+<div style="display:flex;align-items:center;gap:12px;padding:6px 16px 12px">
+<button sc-camel-on-click="{{ goHome }}" aria-label="My trips" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--color-surface);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer" style-hover="background:var(--color-neutral-300)">{{ ic.ChevronLeft }}</button>
+<div style="flex:1;min-width:0"><div style="font-family:var(--font-heading);font-size:22px;line-height:1.15">{{ tripName }}</div><div style="font-size:13px;color:var(--color-neutral-700)">{{ headerSub }}</div></div>
+<button sc-camel-on-click="{{ openShare }}" aria-label="Share trip" style="width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--color-surface);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer" style-hover="background:var(--color-neutral-300)">{{ ic.Share2 }}</button>
+</div>
+
+<sc-if value="{{ offline }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px 10px;padding:10px 14px;border-radius:20px;background:var(--color-accent-200);color:var(--color-accent-900);font-size:13px;font-weight:700">Offline — showing the last saved data</div></sc-if>
+<sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+{{ bedBanner }}{{ nowBtn }}
+<div style="display:flex;gap:4px;margin:0 16px;padding:4px;border-radius:999px;background:var(--color-surface)">
+<sc-for list="{{ planSegs }}" as="sg" hint-placeholder-count="3"><button sc-camel-on-click="{{ sg.pick }}" style="flex:1;height:38px;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:{{ sg.bg }};color:{{ sg.fg }}">{{ sg.label }}</button></sc-for>
+</div>
+
+<sc-if value="{{ isTimeline }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;padding:14px 16px 4px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+<button sc-camel-on-click="{{ d.pick }}" style="flex:1;min-width:48px;padding:10px 0 9px;border:0;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;cursor:pointer;background:{{ d.bg }};color:{{ d.fg }}">
+<span style="font-size:12px;font-weight:600">{{ d.dow }}</span><span style="font-family:var(--font-heading);font-size:21px;line-height:1.1">{{ d.num }}</span><span style="font-size:10px;opacity:.75">{{ d.count }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px">
+<span style="font-family:var(--font-heading);font-size:20px">{{ dayTitle }}</span>
+<button sc-camel-on-click="{{ openRoute }}" style="display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:13px;font-weight:600;color:var(--color-accent-700);cursor:pointer" style-hover="background:var(--color-accent-100)">{{ ic.Route }} Route</button>
+</div>
+<sc-if value="{{ dayEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px;padding:22px;border-radius:26px;border:2px dashed var(--color-neutral-400);text-align:center;font-size:14px;color:var(--color-neutral-700)">Nothing planned yet. Add an activity with +.</div></sc-if>
+<sc-for list="{{ dayItems }}" as="it" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:0 16px 0 6px">
+<div style="text-align:right;padding:17px 6px 0 0;font-weight:700;font-size:13px;color:var(--color-neutral-700)">{{ it.time }}</div>
+<div style="position:relative;padding:0 0 10px 18px;border-left:2px dashed var(--color-neutral-400)">
+<div style="position:absolute;left:-8px;top:19px;width:14px;height:14px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 0 3px var(--color-bg)"></div>
+<sc-if value="{{ it.single }}" hint-placeholder-val="{{ true }}">
+<button sc-camel-on-click="{{ it.open }}" style="width:100%;display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:0;border-radius:26px;background:var(--color-surface);font:inherit;color:var(--color-text);text-align:left;cursor:pointer" style-hover="background:var(--color-neutral-300)">
+<span style="width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:{{ it.icBg }};color:{{ it.icFg }}">{{ it.icon }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:700;font-size:15px;line-height:1.25">{{ it.name }}</span>
+<span style="font-size:13px;color:var(--color-neutral-700)">{{ it.sub }}</span>
+<span style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:var(--color-neutral-800)"><span style="display:flex;font-size:13px">{{ ic.Users }}</span>{{ it.going }}<sc-if value="{{ it.mine }}" hint-placeholder-val="{{ false }}"><span style="padding:2px 8px;border-radius:999px;background:var(--color-accent-2-200);color:var(--color-accent-2-900);font-weight:700">You’re in</span></sc-if></span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{ it.vote }}" hint-placeholder-val="{{ false }}">
+<div style="padding:12px;border-radius:28px;background:var(--color-accent-2-100)">
+<div style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--color-accent-2-800);padding:0 4px 10px"><span style="display:flex">{{ ic.Zap }}</span>Same time — vote for one</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{ it.opts }}" as="o" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:22px;background:var(--color-bg);border:2px solid {{ o.border }}">
+<button sc-camel-on-click="{{ o.open }}" style="display:flex;flex-direction:column;gap:6px;border:0;background:transparent;padding:0;font:inherit;color:var(--color-text);text-align:left;cursor:pointer">
+<span style="display:flex;align-items:center;justify-content:space-between;width:100%"><span style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:{{ o.icBg }};color:{{ o.icFg }}">{{ o.icon }}</span><sc-if value="{{ o.lead }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--color-accent-2-700);color:var(--color-bg)">Leading</span></sc-if></span>
+<span style="font-weight:700;font-size:14px;line-height:1.25">{{ o.name }}</span>
+<span style="font-size:12px;color:var(--color-neutral-700)">{{ o.time }}</span>
+</button>
+<button sc-camel-on-click="{{ o.vote }}" style="display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:{{ o.vbg }};color:{{ o.vfg }}"><span style="display:flex;font-size:14px">{{ ic.ThumbsUp }}</span>{{ o.voteLabel }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">{{ mapBox }}</sc-if>
+<sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
+<div style="margin:14px 16px 0;padding:16px 14px;border-radius:34px;background:var(--color-surface)">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px">
+<button sc-camel-on-click="{{ calPrev }}" aria-label="Previous month" style="width:38px;height:38px;border-radius:50%;border:0;background:var(--color-bg);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer">{{ ic.ChevronLeft }}</button>
+<span style="font-family:var(--font-heading);font-size:19px">{{ calLabel }}</span>
+<button sc-camel-on-click="{{ calNext }}" aria-label="Next month" style="width:38px;height:38px;border-radius:50%;border:0;background:var(--color-bg);color:var(--color-text);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer">{{ ic.ChevronRight }}</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;font-weight:700;color:var(--color-neutral-700);padding-bottom:6px"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+<sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+<button sc-camel-on-click="{{ c.pick }}" style="aspect-ratio:1;border-radius:999px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }};visibility:{{ c.vis }}">{{ c.num }}<span style="font-size:10px;letter-spacing:1px;height:8px;color:{{ c.dotFg }}">{{ c.dots }}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--color-neutral-800);padding:10px 4px 0"><span style="width:16px;height:10px;border-radius:999px;background:var(--color-accent-2-300)"></span>Trip days</div>
+</div>
+<div style="font-family:var(--font-heading);font-size:19px;padding:20px 20px 10px">{{ calSelLabel }}</div>
+<sc-for list="{{ calActs }}" as="it" hint-placeholder-count="3">
+<button sc-camel-on-click="{{ it.open }}" style="display:flex;gap:12px;align-items:center;width:calc(100% - 32px);margin:0 16px 8px;padding:12px 14px;border:0;border-radius:24px;background:var(--color-surface);font:inherit;color:var(--color-text);text-align:left;cursor:pointer" style-hover="background:var(--color-neutral-300)">
+<span style="width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:{{ it.icBg }};color:{{ it.icFg }}">{{ it.icon }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">{{ it.name }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ it.sub }}</span></span>
+</button>
+</sc-for>
+<sc-if value="{{ calEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px;padding:22px;border-radius:26px;border:2px dashed var(--color-neutral-400);text-align:center;font-size:14px;color:var(--color-neutral-700)">Nothing planned this day.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{ isIdeas }}" hint-placeholder-val="{{ false }}">
+<p style="font-size:14px;color:var(--color-neutral-700);margin:14px 22px 12px;text-wrap:pretty">Places the group wants to fit in but hasn’t picked a day for yet.</p>
+<sc-for list="{{ wishRows }}" as="w" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:center;margin:0 16px 10px;padding:14px;border-radius:28px;border:2px dashed var(--color-neutral-400)">
+<span style="width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:{{ w.icBg }};color:{{ w.icFg }}">{{ w.icon }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-weight:700;font-size:15px">{{ w.name }}</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ w.sub }}</span><span style="font-size:12px;color:var(--color-neutral-700)">Added by {{ w.by }}</span></span>
+<button sc-camel-on-click="{{ w.sched }}" style="flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:0;background:var(--color-text);color:var(--color-bg);font:inherit;font-size:13px;font-weight:700;cursor:pointer">{{ ic.CalendarDays }} Schedule</button>
+</div>
+</sc-for>
+<sc-if value="{{ wishEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px;padding:22px;border-radius:26px;border:2px dashed var(--color-neutral-400);text-align:center;font-size:14px;color:var(--color-neutral-700)">No ideas waiting. Add one with +.</div></sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isCheckin }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:4px;margin:0 16px;padding:4px;border-radius:999px;background:var(--color-surface)">
+<sc-for list="{{ ciSegs }}" as="sg" hint-placeholder-count="2"><button sc-camel-on-click="{{ sg.pick }}" style="flex:1;height:38px;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;background:{{ sg.bg }};color:{{ sg.fg }}">{{ sg.label }}</button></sc-for>
+</div>
+<sc-if value="{{ isCiList }}" hint-placeholder-val="{{ false }}">
+<div style="margin:14px 16px 6px;padding:18px;border-radius:32px;background:var(--color-accent-2-700);color:var(--color-neutral-100)">
+<div style="font-size:13px;font-weight:600;opacity:.9">Bookings &amp; check-ins</div>
+<div style="font-family:var(--font-heading);font-size:28px;line-height:1.15;margin:2px 0 12px">{{ ciHeadline }}</div>
+<div style="height:10px;border-radius:999px;background:var(--color-accent-2-800);overflow:hidden"><div style="height:100%;border-radius:999px;background:var(--color-accent-2-300);width:{{ ciPct }}"></div></div>
+</div>
+<sc-if value="{{ ciEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px;padding:22px;border-radius:26px;border:2px dashed var(--color-neutral-400);text-align:center;font-size:14px;color:var(--color-neutral-700)">Add a flight, hotel or booking: tap + and fill in “Booking / check-in”.</div></sc-if>
+<sc-for list="{{ ciRows }}" as="c" hint-placeholder-count="5">
+<div style="display:flex;gap:12px;align-items:center;margin:10px 16px 0;padding:14px;border-radius:28px;background:var(--color-surface)">
+<button sc-camel-on-click="{{ c.toggle }}" aria-label="Mark done" style="width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;padding:0;background:{{ c.boxBg }};color:var(--color-bg);border:2px solid {{ c.boxBorder }}">{{ c.check }}</button>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+<span style="font-weight:700;font-size:15px;text-decoration:{{ c.dec }};opacity:{{ c.op }}">{{ c.name }}</span>
+<span style="font-size:13px;color:var(--color-neutral-700)">{{ c.when }}</span>
+<span style="font-size:12px;color:var(--color-neutral-800)">{{ c.note }}</span>
+</span>
+<span style="flex:none;align-self:flex-start;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:{{ c.tagBg }};color:{{ c.tagFg }}">{{ c.tag }}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ isPack }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 16px 4px">
+<div style="padding:16px;border-radius:28px;background:var(--color-accent-100)"><div style="font-family:var(--font-heading);font-size:30px;color:var(--color-accent-800)">{{ buyLeft }}</div><div style="font-size:13px;color:var(--color-accent-800)">still to buy</div></div>
+<div style="padding:16px;border-radius:28px;background:var(--color-accent-2-100)"><div style="font-family:var(--font-heading);font-size:30px;color:var(--color-accent-2-800)">{{ bringCount }}</div><div style="font-size:13px;color:var(--color-accent-2-800)">being brought</div></div>
+</div>
+<p style="font-size:13px;color:var(--color-neutral-700);margin:8px 22px 0;text-wrap:pretty">Already own something on the buy list? Tap “I’ll bring it” and save the group the cost.</p>
+<div style="display:flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:19px;padding:18px 22px 4px"><span style="display:flex">{{ ic.ShoppingCart }}</span>To buy</div>
+<sc-for list="{{ buyRows }}" as="i" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:center;margin:8px 16px 0;padding:12px 14px;border-radius:26px;background:var(--color-surface);opacity:{{ i.op }}">
+<button sc-camel-on-click="{{ i.toggle }}" aria-label="Bought" style="width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;padding:0;background:{{ i.boxBg }};color:var(--color-bg);border:2px solid {{ i.boxBorder }}">{{ i.check }}</button>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px;text-decoration:{{ i.dec }}">{{ i.name }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ i.sub }}</span></span>
+<sc-if value="{{ i.canBring }}" hint-placeholder-val="{{ true }}"><button sc-camel-on-click="{{ i.bring }}" style="flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;border:0;background:var(--color-accent-200);color:var(--color-accent-900);font:inherit;font-size:12px;font-weight:700;cursor:pointer"><span style="display:flex">{{ ic.Hand }}</span>I’ll bring it</button></sc-if>
+<button sc-camel-on-click="{{ i.remove }}" aria-label="Delete" style="flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-neutral-600);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">{{ ic.Trash2 }}</button>
+</div>
+</sc-for>
+<div style="display:flex;align-items:center;gap:8px;font-family:var(--font-heading);font-size:19px;padding:20px 22px 4px"><span style="display:flex">{{ ic.Backpack }}</span>Being brought</div>
+<sc-for list="{{ bringRows }}" as="i" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:center;margin:8px 16px 0;padding:12px 14px;border-radius:26px;background:var(--color-surface)">
+<span style="width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:{{ i.avBg }};color:{{ i.avFg }}">{{ i.ini }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px">{{ i.name }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ i.sub }}</span></span>
+<sc-if value="{{ i.mine }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ i.undo }}" style="flex:none;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--color-text);cursor:pointer">Undo</button></sc-if>
+<button sc-camel-on-click="{{ i.remove }}" aria-label="Delete" style="flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--color-neutral-600);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer">{{ ic.Trash2 }}</button>
+</div>
+</sc-for>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isMoney }}" hint-placeholder-val="{{ false }}">
+<div style="margin:0 16px;padding:20px;border-radius:34px;background:var(--color-neutral-900);color:var(--color-neutral-100)">
+<div style="font-size:13px;font-weight:600;opacity:.85">Total trip spend</div>
+<div style="font-family:var(--font-heading);font-size:42px;line-height:1.1;margin:2px 0 14px">{{ totalSpend }}</div>
+<div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:3px">
+<sc-for list="{{ catBars }}" as="c" hint-placeholder-count="4"><div style="height:100%;border-radius:999px;width:{{ c.w }};background:{{ c.color }}"></div></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:14px">
+<sc-for list="{{ catBars }}" as="c" hint-placeholder-count="4"><div style="display:flex;gap:8px;align-items:center;font-size:13px"><span style="width:10px;height:10px;flex:none;border-radius:50%;background:{{ c.color }}"></span><span style="flex:1;opacity:.9">{{ c.name }}</span><span style="font-weight:700">{{ c.amt }}</span></div></sc-for>
+</div>
+</div>
+
+<div style="margin:12px 16px 0;padding:18px;border-radius:34px;background:{{ bal.bg }}">
+<div style="font-size:13px;font-weight:700;color:{{ bal.fg }}">{{ bal.label }}</div>
+<div style="font-family:var(--font-heading);font-size:34px;line-height:1.15;color:{{ bal.fg }}">{{ bal.amt }}</div>
+<sc-for list="{{ myDebts }}" as="d" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 10px 10px 12px;border-radius:999px;background:var(--color-bg)">
+<span style="width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:{{ d.avBg }};color:{{ d.avFg }}">{{ d.ini }}</span>
+<span style="flex:1;min-width:0;font-size:14px">to <b>{{ d.name }}</b> · {{ d.amt }}</span>
+<button sc-camel-on-click="{{ d.pay }}" style="flex:none;height:38px;padding:0 20px;border-radius:999px;border:0;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:15px;cursor:pointer" style-hover="background:var(--color-accent-600)">{{ d.btn }}</button>
+</div>
+</sc-for>
+<sc-for list="{{ myCredits }}" as="d" hint-placeholder-count="0">
+<div style="display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--color-accent-2-900)"><span style="width:28px;height:28px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:{{ d.avBg }};color:{{ d.avFg }}">{{ d.ini }}</span><span style="flex:1"><b>{{ d.name }}</b> owes you</span><b>{{ d.amt }}</b><button sc-camel-on-click="{{ d.got }}" style="height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--color-text);cursor:pointer">Received</button></div>
+</sc-for>
+</div>
+
+<sc-if value="{{ hasToConfirm }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:var(--font-heading);font-size:20px;padding:20px 22px 10px">Please confirm</div>
+<sc-for list="{{ toConfirm }}" as="p" hint-placeholder-count="1">
+<button sc-camel-on-click="{{ p.open }}" style="display:flex;gap:12px;align-items:center;width:calc(100% - 32px);margin:0 16px 8px;padding:13px 14px;border:0;border-radius:26px;background:var(--color-accent-200);color:var(--color-accent-900);font:inherit;text-align:left;cursor:pointer"><span style="flex:1;display:flex;flex-direction:column"><b style="font-size:14px">{{ p.label }}</b><span style="font-size:12px">{{ p.sub }}</span></span><b>{{ p.amt }}</b></button>
+</sc-for>
+</sc-if>
+<div style="display:flex;align-items:baseline;justify-content:space-between;padding:24px 22px 2px"><span style="font-family:var(--font-heading);font-size:20px">Settle up</span><span style="font-size:13px;color:var(--color-neutral-700)">{{ pairsCount }}</span></div>
+<p style="font-size:13px;color:var(--color-neutral-700);margin:0 22px 10px">Every bill is netted into the fewest possible transfers.</p>
+<div style="margin:0 16px;padding:6px 14px;border-radius:30px;background:var(--color-surface)">
+<sc-for list="{{ pairRows }}" as="p" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--color-divider)">
+<span style="width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:{{ p.fAvBg }};color:{{ p.fAvFg }}">{{ p.fIni }}</span>
+<span style="display:flex;color:var(--color-neutral-600);font-size:14px">{{ ic.ArrowRight }}</span>
+<span style="width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:{{ p.tAvBg }};color:{{ p.tAvFg }}">{{ p.tIni }}</span>
+<span style="flex:1;min-width:0;font-size:14px;font-weight:{{ p.weight }}">{{ p.label }}</span>
+<span style="font-weight:700;font-size:14px">{{ p.amt }}</span>
+</div>
+</sc-for>
+<button sc-camel-on-click="{{ togglePairs }}" style="width:100%;height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">{{ pairsToggle }}</button>
+</div>
+
+<div style="font-family:var(--font-heading);font-size:20px;padding:24px 22px 10px">Expenses</div>
+<sc-if value="{{ expEmpty }}" hint-placeholder-val="{{ false }}"><div style="margin:0 16px;padding:22px;border-radius:26px;border:2px dashed var(--color-neutral-400);text-align:center;font-size:14px;color:var(--color-neutral-700)">No expenses yet. Add one with +.</div></sc-if>
+<sc-for list="{{ expRows }}" as="x" hint-placeholder-count="6">
+<div sc-camel-on-click="{{ x.open }}" role="button" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin:0 16px 8px;padding:13px 14px;border-radius:26px;background:var(--color-surface)">
+<span style="width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:{{ x.icBg }};color:{{ x.icFg }}">{{ x.icon }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px;line-height:1.25">{{ x.name }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ x.sub }}</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span style="font-weight:700;font-size:15px">{{ x.amt }}</span><span style="font-size:11px;color:var(--color-neutral-700)">{{ x.share }}</span></span>
+</div>
+</sc-for>
+<sc-if value="{{ hasPays }}" hint-placeholder-val="{{ false }}">
+<div style="font-family:var(--font-heading);font-size:20px;padding:20px 22px 10px">Payments</div>
+<sc-for list="{{ payRows }}" as="p" hint-placeholder-count="1">
+<div sc-camel-on-click="{{ p.open }}" role="button" style="cursor:pointer;display:flex;gap:12px;align-items:center;margin:0 16px 8px;padding:13px 14px;border-radius:26px;border:2px solid var(--color-surface)">
+<span style="width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--color-accent-2-200);color:var(--color-accent-2-800)">{{ p.icon }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">{{ p.label }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ p.sub }}</span></span>
+<span style="font-weight:700;font-size:14px">{{ p.amt }}</span>
+</div>
+</sc-for>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ isGroup }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:0 16px 12px">{{ arriveTrip }}{{ shareCard }}</div>
+<div style="position:relative;overflow:hidden;margin:0 16px;padding:20px;border-radius:34px;background:var(--color-accent-2-700);color:var(--color-neutral-100)">
+<div style="position:absolute;width:160px;height:160px;border-radius:50%;background:var(--color-accent-2-600);right:-40px;top:-50px"></div>
+<div style="position:relative;font-family:var(--font-heading);font-size:30px;line-height:1.1">{{ memberCount }} travelers</div>
+<div style="position:relative;font-size:14px;margin:4px 0 14px;opacity:.92">Share the link and PIN with friends</div>
+<button sc-camel-on-click="{{ openShare }}" style="position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--color-neutral-100);color:var(--color-accent-2-900);font-family:var(--font-heading);font-size:15px;cursor:pointer">{{ ic.Link }} Invite friends</button>
+</div>
+<button sc-camel-on-click="{{ openProfile }}" style="display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:12px 16px 0;padding:14px 16px;border:0;border-radius:30px;background:var(--color-surface);font:inherit;color:var(--color-text);text-align:left;cursor:pointer" style-hover="background:var(--color-neutral-300)">
+<span style="width:52px;height:52px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:22px;background:{{ meAv.avBg }};color:{{ meAv.avFg }}">{{ meAv.ini }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:16px">{{ meName }} <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--color-accent-100);color:var(--color-accent-800)">You</span></span><span style="font-size:13px;color:var(--color-neutral-700)">{{ meDetail }}</span></span>
+<span style="display:flex;font-size:18px;color:var(--color-neutral-700)">{{ ic.Pencil }}</span>
+</button>
+<div style="font-family:var(--font-heading);font-size:20px;padding:24px 22px 10px">Everyone</div>
+<div style="margin:0 16px;padding:4px 14px;border-radius:30px;background:var(--color-surface)">
+<sc-for list="{{ memberRows }}" as="m" hint-placeholder-count="13">
+<button sc-camel-on-click="{{ m.open }}" style="display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--color-divider);background:transparent;font:inherit;color:var(--color-text);text-align:left;cursor:pointer">
+<span style="width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:{{ m.avBg }};color:{{ m.avFg }}">{{ m.ini }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px">{{ m.name }}<sc-if value="{{ m.hasRole }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--color-accent-2-100);color:var(--color-accent-2-800)">{{ m.role }}</span></sc-if></span><span style="font-size:13px;color:var(--color-neutral-700)">{{ m.th }}</span></span>
+<span style="display:flex;font-size:18px;color:{{ m.qrFg }}">{{ ic.QrCode }}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<button sc-camel-on-click="{{ fabAction }}" aria-label="Add" style="position:absolute;right:20px;bottom:calc(94px + env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--color-accent);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;box-shadow:var(--shadow-lg)" style-hover="background:var(--color-accent-600)" style-active="background:var(--color-accent-700)">{{ ic.Plus }}</button>
+
+<div style="position:absolute;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;height:68px;padding:6px;border-radius:999px;background:var(--color-neutral-900);display:flex;gap:4px;box-shadow:var(--shadow-lg)">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button sc-camel-on-click="{{ t.pick }}" style="flex:1;border:0;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }}"><span style="display:flex;font-size:20px">{{ t.icon }}</span>{{ t.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasImg }}" hint-placeholder-val="{{ false }}">
+<div sc-camel-on-click="{{ closeImg }}" style="position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(20,18,15,.92);color:#fff">
+<sc-if value="{{ imgLoading }}" hint-placeholder-val="{{ false }}"><div>Loading…</div></sc-if>
+<sc-if value="{{ imgMissing }}" hint-placeholder-val="{{ false }}"><div>Picture not available</div></sc-if>
+<sc-if value="{{ hasImgSrc }}" hint-placeholder-val="{{ false }}"><img src="{{ imgSrc }}" alt="Attached picture" style="max-width:100%;max-height:82%;border-radius:12px"></sc-if>
+<sc-if value="{{ canDelPhoto }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ delPhoto }}" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer">Delete photo</button></sc-if>
+<div style="font-weight:700">Tap anywhere to close</div>
+</div>
+</sc-if>
+
+{{ pushBanner }}
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:24px;right:24px;bottom:calc(170px + env(safe-area-inset-bottom));z-index:90;display:flex;justify-content:center;pointer-events:none"><div style="padding:11px 18px;border-radius:999px;background:var(--color-neutral-900);color:var(--color-neutral-100);font-size:14px;font-weight:600;text-align:center;box-shadow:var(--shadow-lg)">{{ toast }}</div></div>
+</sc-if>
+
+<sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
+<div sc-camel-on-click="{{ closeSheet }}" style="position:absolute;inset:0;z-index:70;background:rgba(46,43,37,.45)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:80;max-height:92%;overflow-y:auto;scrollbar-width:none;padding:10px 20px calc(28px + env(safe-area-inset-bottom));border-radius:40px 40px 0 0;background:var(--color-bg);box-shadow:var(--shadow-lg)">
+<div style="display:flex;justify-content:center;padding-bottom:10px"><div style="width:42px;height:5px;border-radius:999px;background:var(--color-neutral-400)"></div></div>
+
+<sc-if value="{{ sh.act }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:14px;align-items:center">
+<span style="width:56px;height:56px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:{{ sa.icBg }};color:{{ sa.icFg }}">{{ sa.icon }}</span>
+<div style="min-width:0"><div style="font-family:var(--font-heading);font-size:23px;line-height:1.15">{{ sa.name }}</div><div style="font-size:14px;color:var(--color-neutral-700)">{{ sa.when }}</div></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:24px;background:var(--color-surface)">
+<span style="display:flex;font-size:18px;color:var(--color-accent-700)">{{ ic.MapPin }}</span>
+<span style="flex:1;min-width:0;font-size:14px">{{ sa.place }}</span>
+<button sc-camel-on-click="{{ sa.maps }}" style="flex:none;height:34px;padding:0 13px;border-radius:999px;border:0;background:var(--color-text);color:var(--color-bg);font:inherit;font-size:12px;font-weight:700;cursor:pointer">Open Maps</button>
+</div>
+{{ sa.bed }}
+{{ sa.photos }}
+<sc-if value="{{ sa.hasNotes }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--color-neutral-800);padding:0 4px;text-wrap:pretty">{{ sa.notes }}</div></sc-if>
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface)">
+<sc-for list="{{ sa.statuses }}" as="st" hint-placeholder-count="3"><button sc-camel-on-click="{{ st.pick }}" style="flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:{{ st.bg }};color:{{ st.fg }}">{{ st.label }}</button></sc-for>
+</div>
+<sc-if value="{{ sa.hasRooms }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-weight:700;font-size:15px">Rooms · pick where you sleep</div>
+<sc-for list="{{ sa.rooms }}" as="r" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:24px;background:var(--color-surface)">
+<span style="display:flex;font-size:18px;color:var(--color-accent-2-700)">{{ ic.BedDouble }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">{{ r.no }} · {{ r.cnt }}</span><span style="font-size:12px;color:var(--color-neutral-700)">{{ r.names }}</span></span>
+<button sc-camel-on-click="{{ r.act }}" style="flex:none;height:34px;padding:0 13px;border-radius:999px;border:0;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }};opacity:{{ r.op }}">{{ r.label }}</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:15px">{{ sa.goingLabel }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ sa.going }}" as="p" hint-placeholder-count="8"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--color-surface);font-size:13px;font-weight:600"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{ p.avBg }};color:{{ p.avFg }}">{{ p.ini }}</span>{{ p.name }}</span></sc-for>
+</div>
+</div>
+<button sc-camel-on-click="{{ sa.join }}" style="height:54px;border-radius:999px;font-family:var(--font-heading);font-size:17px;cursor:pointer;background:{{ sa.joinBg }};color:{{ sa.joinFg }};border:2px solid {{ sa.joinBorder }}">{{ sa.joinLabel }}</button>
+{{ sa.people }}
+{{ sa.move }}
+{{ sa.arrive }}
+{{ sa.pin }}
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button sc-camel-on-click="{{ sa.edit }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Pencil }} Edit</button><button sc-camel-on-click="{{ sa.remove }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Trash2 }} Delete</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.sched }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div><div style="font-family:var(--font-heading);font-size:23px;line-height:1.15">Schedule {{ ss.name }}</div><div style="font-size:14px;color:var(--color-neutral-700)">{{ ss.sub }}</div></div>
+{{ ss.maps }}
+{{ ss.photos }}
+{{ timeForm }}
+<div style="font-size:13px;color:var(--color-neutral-700)">{{ ss.endNote }}</div>
+{{ clashBox }}
+<button sc-camel-on-click="{{ confirmSched }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Add to itinerary</button>
+<button sc-camel-on-click="{{ ss.remove }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">Delete this idea</button>
+{{ ss.pin }}
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.pay }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:stretch">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:48px;height:48px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:20px;background:{{ sp.avBg }};color:{{ sp.avFg }}">{{ sp.ini }}</span>
+<div><div style="font-family:var(--font-heading);font-size:22px">Pay {{ sp.name }}</div><div style="font-size:13px;color:var(--color-neutral-700)">{{ sp.th }}</div><div style="font-size:13px;color:var(--color-neutral-700)">PromptPay {{ sp.phone }}</div></div>
+</div>
+<div style="font-family:var(--font-heading);font-size:40px;line-height:1.1">{{ sp.amt }}</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:22px;background:var(--color-surface)">
+<sc-for list="{{ sp.items }}" as="i" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><span style="color:var(--color-neutral-800)">{{ i.t }}</span><b>{{ i.v }}</b></div></sc-for>
+</div>
+<sc-if value="{{ sp.hasQr }}" hint-placeholder-val="{{ false }}">
+<div style="align-self:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:30px;background:#ffffff;box-shadow:var(--shadow-sm)">{{ sp.qrImg }}<span style="font-size:12px;font-weight:700;color:var(--color-neutral-800)">PromptPay · amount filled in · check the name before paying</span></div>
+<button sc-camel-on-click="{{ sp.saveQr }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Download }} Save QR to Photos</button>
+</sc-if>
+<sc-if value="{{ sp.noQr }}" hint-placeholder-val="{{ false }}"><div style="padding:16px;border-radius:24px;border:2px dashed var(--color-neutral-400);font-size:14px;text-align:center">{{ sp.name }} has no PromptPay phone yet. Ask them to add it in their profile.</div></sc-if>
+<sc-if value="{{ sp.hasOwnQr }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ sp.showOwnQr }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.QrCode }} Show {{ sp.name }}’s own QR</button></sc-if>
+<label style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Upload }} {{ sp.slipLabel }}<input type="file" accept="image/*" sc-camel-on-change="{{ pickSlip }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+<sc-if value="{{ sp.hasSlip }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.slipSrc }}" alt="Transfer slip" style="align-self:center;max-width:60%;max-height:240px;border-radius:16px"></sc-if>
+<button sc-camel-on-click="{{ sendPay }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Send for confirmation</button>
+<button sc-camel-on-click="{{ sendNoSlip }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">Send without slip (cash etc.)</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.payview }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">{{ pv.title }}</div>
+<div style="font-family:var(--font-heading);font-size:40px;line-height:1.1">{{ pv.amt }}</div>
+<div style="font-size:14px;color:var(--color-neutral-700)">{{ pv.sub }}</div>
+<sc-if value="{{ pv.hasSlip }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ pv.showSlip }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Image }} View slip</button></sc-if>
+<sc-if value="{{ pv.noSlip }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px">No slip attached.</div></sc-if>
+<sc-if value="{{ pv.canConfirm }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px">Check your bank app that the money arrived, then confirm.</div><button sc-camel-on-click="{{ pv.confirm }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">I received it</button></sc-if>
+<sc-if value="{{ pv.canCancel }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ pv.cancel }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">{{ pv.cancelLabel }}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.addAct }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">{{ actTitle }}</div>
+<input value="{{ f.name }}" sc-camel-on-change="{{ on.name }}" placeholder="What are you doing?" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ catChips }}" as="c" hint-placeholder-count="5"><button sc-camel-on-click="{{ c.pick }}" style="display:flex;align-items:center;gap:6px;height:40px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}"><span style="display:flex;font-size:15px">{{ c.icon }}</span>{{ c.label }}</button></sc-for></div>
+{{ typeBox }}
+{{ timeForm }}
+<input value="{{ f.place }}" sc-camel-on-change="{{ on.place }}" placeholder="Place or Google Maps link" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<input value="{{ f.notes }}" sc-camel-on-change="{{ on.notes }}" placeholder="Notes (optional)"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+<sc-if value="{{ notStay }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:12px"><input value="{{ f.ci }}" sc-camel-on-change="{{ on.ci }}" placeholder="Booking / check-in, e.g. Flight (optional)"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+<input value="{{ f.cinote }}" sc-camel-on-change="{{ on.cinote }}" placeholder="Booking reference or reminder (optional)"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+</div></sc-if>
+<div style="font-weight:700;font-size:14px">Who joins</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ joinChips }}" as="c" hint-placeholder-count="2"><button sc-camel-on-click="{{ c.pick }}" style="height:38px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+{{ clashBox }}
+<button sc-camel-on-click="{{ saveAct }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">{{ actCta }}</button>
+<sc-if value="{{ isNewAct }}" hint-placeholder-val="{{ true }}"><button sc-camel-on-click="{{ saveActToIdeas }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;border:2px dashed var(--color-neutral-400);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Lightbulb }} No day yet? Save as an idea</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.addIdea }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">New idea</div>
+<input value="{{ f.name }}" sc-camel-on-change="{{ on.name }}" placeholder="Place or activity"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ catChips }}" as="c" hint-placeholder-count="5"><button sc-camel-on-click="{{ c.pick }}" style="height:38px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+{{ typeBox }}
+<input value="{{ f.place }}" sc-camel-on-change="{{ on.place }}" placeholder="Place or Google Maps link"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+<input value="{{ f.qty }}" sc-camel-on-change="{{ on.qty }}" placeholder="Minutes needed" inputmode="numeric" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+<button sc-camel-on-click="{{ saveActToIdeas }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Save idea</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.addExp }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">{{ expTitle }}</div>
+<input value="{{ f.name }}" sc-camel-on-change="{{ on.name }}" placeholder="What was it for?" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<div style="display:flex;align-items:center;gap:8px;height:64px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 20px"><span style="font-family:var(--font-heading);font-size:26px;color:var(--color-neutral-700)">฿</span><input value="{{ f.amt }}" sc-camel-on-change="{{ on.amt }}" inputmode="decimal" placeholder="0" style="flex:1;min-width:0;border:0;background:transparent;font-family:var(--font-heading);font-size:28px;color:var(--color-text);outline:none"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ expCatChips }}" as="c" hint-placeholder-count="4"><button sc-camel-on-click="{{ c.pick }}" style="height:38px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+<div style="font-weight:700;font-size:14px">Paid by</div>
+<div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px"><sc-for list="{{ payerChips }}" as="c" hint-placeholder-count="8"><button sc-camel-on-click="{{ c.pick }}" style="flex:none;height:38px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><span style="font-weight:700;font-size:14px">{{ splitLabel }}</span><button sc-camel-on-click="{{ splitAll }}" style="border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--color-accent-700);cursor:pointer">{{ splitAllLabel }}</button></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ splitChips }}" as="c" hint-placeholder-count="14"><button sc-camel-on-click="{{ c.pick }}" style="height:36px;padding:0 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+<button sc-camel-on-click="{{ saveExp }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Save expense</button>
+<sc-if value="{{ canDelExp }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ delExp }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">Delete expense</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.addItem }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">New checklist item</div>
+<input value="{{ f.name }}" sc-camel-on-change="{{ on.name }}" placeholder="e.g. Sunscreen, snacks, adapter" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<input value="{{ f.qty }}" sc-camel-on-change="{{ on.qty }}" placeholder="Quantity (optional)" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface)"><sc-for list="{{ bringChips }}" as="c" hint-placeholder-count="2"><button sc-camel-on-click="{{ c.pick }}" style="flex:1;height:40px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button></sc-for></div>
+<button sc-camel-on-click="{{ saveItem }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Add to checklist</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.addMem }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="font-family:var(--font-heading);font-size:23px">Add a traveler</div>
+<input value="{{ f.name }}" sc-camel-on-change="{{ on.name }}" placeholder="Nickname" maxlength="30" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<input value="{{ f.th }}" sc-camel-on-change="{{ on.th }}" placeholder="Full name (ชื่อ-นามสกุล)" lang="th" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<input value="{{ f.role }}" sc-camel-on-change="{{ on.role }}" placeholder="Role, e.g. Driver (optional)" style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)">
+<button sc-camel-on-click="{{ saveMem }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Add to trip</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.share }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="font-family:var(--font-heading);font-size:23px">Invite to {{ tripName }}</div>
+<div style="font-size:14px;color:var(--color-neutral-700)">Friends open the link, enter the trip PIN and tap their name. Send the PIN only to people on the trip.</div>
+<div style="padding:16px;border-radius:24px;background:var(--color-surface);text-align:center;font-size:14px;word-break:break-all;user-select:all">{{ link }}</div>
+<button sc-camel-on-click="{{ copyLink }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Copy invite link</button>
+<button sc-camel-on-click="{{ openSummary }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Share2 }} Share trip summary</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.extra }}" hint-placeholder-val="{{ false }}"><div>{{ extra }}</div></sc-if>
+
+<sc-if value="{{ sh.profile }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:22px;background:{{ meAv.avBg }};color:{{ meAv.avFg }}">{{ meAv.ini }}</span><div style="font-family:var(--font-heading);font-size:23px">My profile</div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-neutral-700)">Full name (ชื่อ-นามสกุล)<input value="{{ f.th }}" sc-camel-on-change="{{ on.th }}" lang="th" style="height:50px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--color-neutral-700)">Phone number (PromptPay)<input value="{{ f.phone }}" sc-camel-on-change="{{ on.phone }}" type="tel" style="height:50px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text)"></label>
+<label style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Upload }} {{ qrLabel }}<input type="file" accept="image/*" sc-camel-on-change="{{ pickQr }}" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+<button sc-camel-on-click="{{ saveProfile }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">Save profile</button>
+<button sc-camel-on-click="{{ switchTraveler }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">Not {{ meName }}? Switch traveler</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ sh.member }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:14px"><span style="width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:26px;background:{{ sm.avBg }};color:{{ sm.avFg }}">{{ sm.ini }}</span><div><div style="font-family:var(--font-heading);font-size:24px">{{ sm.name }}</div><div style="font-size:14px;color:var(--color-neutral-700)">{{ sm.th }}</div></div></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:26px;background:var(--color-surface);font-size:14px">
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--color-neutral-700)">Role</span><b>{{ sm.role }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--color-neutral-700)">PromptPay</span><b>{{ sm.phone }}</b></div>
+<div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--color-neutral-700)">Trip balance</span><b style="color:{{ sm.balFg }}">{{ sm.bal }}</b></div>
+</div>
+<sc-if value="{{ sm.hasQr }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ sm.showQr }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.QrCode }} Show payment QR</button></sc-if>
+<sc-if value="{{ sm.canRemove }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ sm.remove }}" style="height:44px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-accent-700);cursor:pointer">Remove from trip</button></sc-if>
+</div>
+</sc-if>
+
+
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{}">
+const AV=[['var(--color-accent-300)','var(--color-accent-900)'],['var(--color-accent-2-300)','var(--color-accent-2-900)'],['var(--color-neutral-300)','var(--color-neutral-900)'],['var(--color-accent-200)','var(--color-accent-800)'],['var(--color-accent-2-200)','var(--color-accent-2-800)'],['var(--color-accent-400)','var(--color-accent-900)'],['var(--color-accent-2-400)','var(--color-accent-2-900)']];
+const CAT={Transit:['var(--color-neutral-300)','var(--color-neutral-900)'],Hotel:['var(--color-accent-2-300)','var(--color-accent-2-900)'],Dining:['var(--color-accent-300)','var(--color-accent-900)'],Café:['var(--color-accent-200)','var(--color-accent-800)'],Sightseeing:['var(--color-accent-2-200)','var(--color-accent-2-800)'],Shopping:['var(--color-accent-100)','var(--color-accent-800)'],Nightlife:['var(--color-neutral-300)','var(--color-neutral-900)'],Bar:['var(--color-accent-400)','var(--color-accent-900)']};
+const h=(...a)=>React.createElement(...a);
+const REC={Dining:['09:00','10:00','11:00','12:00','18:00','19:00'],'Café':['09:00','10:00','11:00','14:00','15:00','16:00'],Sightseeing:['08:00','09:00','10:00','13:00','15:00','16:00'],Shopping:['10:00','11:00','13:00','15:00','17:00','18:00'],Nightlife:['19:00','20:00','21:00','22:00','23:00'],Transit:['06:00','08:00','09:00','12:00','18:00','21:00'],Hotel:['11:00','12:00','13:00','14:00','15:00','16:00'],Bar:['18:00','19:00','20:00','21:00','22:00','23:00']};
+const HERE={nimman:['Nimman',[18.7980,98.9675]],oldcity:['Old City',[18.7880,98.9855]]};
+const FILTERS=[['short','Short walk · 5 min'],['walk','Walkable · 15 min'],['group','Fits a big group'],['park','Has parking']];
+const far=(p,q)=>{const x=(q[1]-p[1])*105.3,y=(q[0]-p[0])*111;return Math.sqrt(x*x+y*y)};
+const FIELD={height:44,borderRadius:999,border:'1px solid var(--color-divider)',background:'var(--color-bg)',padding:'0 14px',font:'inherit',fontSize:16,color:'var(--color-text)',minWidth:0};
+const share=(x,p)=>x.shares?(x.shares[p]||0):(x.split.includes(p)?x.amt/x.split.length:0);
+const CATICON={Sightseeing:'Landmark',Dining:'Utensils','Café':'Coffee',Shopping:'ShoppingBag',Transit:'Plane',Hotel:'BedDouble',Nightlife:'Music',Bar:'Beer'};
+const XCAT={Accommodation:'var(--color-accent-2-400)',Food:'var(--color-accent-400)',Transport:'var(--color-neutral-400)',Activities:'var(--color-accent-200)',Other:'var(--color-neutral-300)'};
+const XIC={Accommodation:'BedDouble',Food:'Utensils',Transport:'Car',Activities:'Ticket',Other:'ShoppingCart'};
+const ICN=['Plane','BedDouble','Utensils','Mountain','Coffee','Landmark','ShoppingBag','Car','ChefHat','Waves','Umbrella','Music','MapPin','CalendarDays','Lightbulb','Ticket','Wallet','Users','Plus','ChevronLeft','ChevronRight','Share2','Check','ThumbsUp','Route','QrCode','Upload','Download','ShoppingCart','Backpack','Copy','Pencil','Sparkles','ArrowRight','CircleCheck','Hand','Bus','Link','Palette','Zap','Map','LoaderCircle','Trash2','Clock','Image','Beer','Tag'];
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const CFG=window.TT_CONFIG||{};
+const INFO0={name:'CNX 2026',start:'2026-12-08',end:'2026-12-14',city:'Chiang Mai',country:'764'};
+const pad=n=>String(n).padStart(2,'0');
+const pD=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const diff=(a,b)=>Math.round((a-b)/864e5);
+const shortD=s=>{const d=pD(s);return MON[d.getMonth()]+' '+d.getDate()};
+const dayL=s=>{const d=pD(s);return DOW[d.getDay()]+' '+shortD(s)};
+const fm=n=>{n=Math.round(n*100)/100;return'฿'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const tl=(t,v)=>t+String(v.length).padStart(2,'0')+v;
+const crc=s=>{let c=0xFFFF;for(const ch of s){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
+const ppay=(ph,amt)=>{const s=tl('00','01')+tl('01','12')+tl('29',tl('00','A000000677010111')+tl('01','0066'+ph.replace(/\D/g,'').replace(/^0/,'')))+tl('53','764')+tl('54',amt.toFixed(2))+tl('58','TH')+'6304';return s+crc(s)};
+const okPhone=p=>/^0\d{9}$/.test(String(p||'').replace(/\D/g,''));
+const fmtPhone=p=>String(p||'').replace(/\D/g,'').replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3');
+const mn=t=>{const[h,m]=t.split(':');return +h*60+ +m};
+const addMin=(t,m)=>{const x=Math.min(mn(t)+m,1439);return pad(Math.floor(x/60))+':'+pad(x%60)};
+const durL=m=>m<60?m+' min':(m%60?Math.floor(m/60)+'h '+m%60+'m':m/60+(m==60?' hr':' hrs'));
+const camel=o=>{const r={};for(const k in o)r[k.replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=o[k];return r};
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const store={get(k){try{return JSON.parse(localStorage.getItem('tt:'+(CFG.tripCode||'')+':'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('tt:'+(CFG.tripCode||'')+':'+k,JSON.stringify(v))}catch(e){}}};
+const shrink=(file,max)=>new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{let q=.82,m=max,out;do{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);q-=.12;m*=.85}while(out.length>600000&&q>.2);URL.revokeObjectURL(url);res(out)};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('image'))};im.src=url});
+const ERR={bad_pin:'Wrong PIN',locked:'Too many wrong tries. Wait 15 minutes.',full:'That room is already full',image:'That picture could not be saved',limit:'Storage limit reached',invalid:'Could not save that',net:'No connection. Nothing was saved.'};
+
+// ข้อมูลจากฐานข้อมูล (แถว) -> สถานะที่หน้าจอใช้
+function build(rows){
+  const by={};rows.forEach(r=>(by[r.kind]=by[r.kind]||[]).push(r));
+  const list=k=>(by[k]||[]).map(r=>({...r.data,id:r.id}));
+  const people=list('member').map((p,i)=>({th:'',phone:'',role:'',...p,av:AV[i%AV.length]})),all=people.map(p=>p.id),has=id=>all.includes(id);
+  const split2=id=>{const i=id.indexOf(':');return[id.slice(0,i),id.slice(i+1)]};
+  const votes={},rsvp={},rooms={},ciDone={},visited={};
+  (by.vote||[]).forEach(r=>{const[g,m]=split2(r.id);if(has(m))(votes[r.data.act]=votes[r.data.act]||[]).push(m)});
+  (by.rsvp||[]).forEach(r=>{const[a,m]=split2(r.id);(rsvp[a]=rsvp[a]||{})[m]=r.data.in});
+  (by.room||[]).forEach(r=>{const[a,m]=split2(r.id);if(has(m))(rooms[a+'|'+r.data.room]=rooms[a+'|'+r.data.room]||[]).push(m)});
+  (by.ci||[]).forEach(r=>ciDone[r.id]=r.data.by);
+  (by.visited||[]).forEach(r=>{const[m,c]=split2(r.id);(visited[m]=visited[m]||[]).push(c)});
+  const raw=list('act'),gn={};raw.forEach(a=>{if(a.g)gn[a.g]=(gn[a.g]||0)+1});
+  const acts=raw.map(a=>{const g=a.g&&gn[a.g]>1?a.g:'',v=votes[a.id]||[],r=rsvp[a.id]||{};
+    return{st:'up',notes:'',pl:'',e:'',...a,g,votes:v,who:g?v:all.filter(m=>a.optin?r[m]===true:r[m]!==false),rooms:a.rooms&&a.rooms.length?a.rooms.map(x=>({...x,who:rooms[a.id+'|'+x.no]||[]})):null}});
+  const arrived={},locs={};(by.arrive||[]).forEach(r=>{const[k,m]=split2(r.id);if(has(m))(arrived[k]=arrived[k]||[]).push(m)});(by.loc||[]).forEach(r=>locs[r.id]=r.data);
+  return{people,acts,wish:list('wish'),items:list('item'),exps:list('exp'),pays:list('pay'),ciDone,visitedBy:visited,rsvpBy:rsvp,arrived,locs,photos:list('photo'),types:(by.type||[]).map(r=>r.id)};
+}
+function applyOps(rows,ops){let r=rows.slice();ops.forEach(o=>{if(o.kind=='image')return;const i=r.findIndex(x=>x.kind==o.kind&&x.id==o.id);
+  if(o.op=='del'){if(i>=0)r.splice(i,1)}else if(o.op=='patch'){if(i>=0)r[i]={...r[i],data:{...r[i].data,...o.data}}}else if(i>=0)r[i]={...r[i],data:o.data};else r.push({kind:o.kind,id:o.id,data:o.data})});return r}
+const put=(kind,id,data)=>({op:'put',kind,id,data}),patch=(kind,id,data)=>({op:'patch',kind,id,data}),del=(kind,id)=>({op:'del',kind,id});
+
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const auth=store.get('auth'),cache=auth&&store.get('cache'),info=(cache&&cache.info)||INFO0,rows=(cache&&cache.rows)||[],me=(auth&&auth.me)||'';
+    const D=build(rows),known=D.people.some(p=>p.id==me);
+    this.pin=(auth&&auth.pin)||'';this.rows=rows;this.rev=0;this.pending=[];this.q=Promise.resolve();
+    this.state={screen:!auth?'welcome':known?'home':'pick',pick:null,me,tab:'plan',planView:'timeline',day:this.firstDay(info),ciView:'ci',calMonth:null,calSel:null,sheet:null,toast:'',info,...D,selC:'',allPairs:false,f:{},ready:false,busy:false,offline:false,img:null,times:[],addTime:false,customT:'',clash:null,moving:null,editWho:null,addType:false,stay:null,bedFor:null,share:!!me&&store.get('share')===me,myGeo:null,here:null,filters:[],pin:null,push:null,tick:0};
+  }
+  firstDay(info){const t=iso(today());return t>=info.start&&t<=info.end?t:info.start}
+  componentDidMount(){
+    const chk=()=>{if(window.lucide&&window.TT_MAP){this._ic=null;this.setState({ready:true})}else this._t=setTimeout(chk,150)};chk();
+    this._vis=()=>{if(!document.hidden)this.sync()};document.addEventListener('visibilitychange',this._vis);window.addEventListener('online',this._vis);
+    this._poll=setInterval(()=>{if(!document.hidden&&!this.pending.length)this.sync()},5000);this._loc=setInterval(()=>this.sendLoc(),60000);this.sync();this.sendLoc();
+  }
+  componentWillUnmount(){clearTimeout(this._t);clearTimeout(this._tt);clearInterval(this._poll);clearInterval(this._loc);clearTimeout(this._pt);document.removeEventListener('visibilitychange',this._vis);window.removeEventListener('online',this._vis)}
+
+  // ---------- ฐานข้อมูล ----------
+  async rpc(fn,args){
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+    try{const k=CFG.supabaseKey,h={'Content-Type':'application/json',apikey:k};if(k.startsWith('eyJ'))h.Authorization='Bearer '+k;
+      const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,signal:ctl.signal,body:JSON.stringify({p_code:CFG.tripCode,p_pin:this.pin,...args})});
+      if(!r.ok)throw new Error('http '+r.status);return await r.json();
+    }finally{clearTimeout(t)}
+  }
+  queue(fn){const p=this.q.then(fn);this.q=p.catch(()=>{});return p}
+  accept(res){
+    if(res.rows){if(this.rev&&this.state.me)this.arrivalNews(this.rows,res.rows);this.rows=res.rows;store.set('cache',{info:res.info,rows:res.rows})}
+    this.rev=res.rev;
+    const shown=this.pending.reduce((r,ops)=>applyOps(r,ops),this.rows),D=build(shown),info=res.info||this.state.info,patchS={...D,info,offline:false};
+    if(info.start!=this.state.info.start||info.end!=this.state.info.end)patchS.day=this.firstDay(info);
+    if(['home','trip'].includes(this.state.screen)&&!D.people.some(p=>p.id==this.state.me)){patchS.screen='pick';patchS.sheet=null}
+    this.setState(patchS);
+  }
+  kick(code){this.pin='';this.pending=[];this._imgs={};store.set('share','');store.set('auth',null);store.set('cache',null);this.setState({screen:'welcome',sheet:null});this.say(ERR[code])}
+  sync(){
+    if(!this.pin||this._syncing)return;this._syncing=true;
+    this.queue(async()=>{try{const res=await this.rpc('tt_sync',{p_rev:this.rev});
+      if(!res.ok){if(res.error=='bad_pin')this.kick(res.error);else this.say(ERR[res.error]||ERR.invalid);return}
+      if(!res.unchanged)this.accept(res);else if(this.state.offline)this.setState({offline:false});
+    }catch(e){this.setState({offline:true})}finally{this._syncing=false}});
+  }
+  // แสดงผลทันที แล้วส่งขึ้นฐานข้อมูล คืน true เมื่อบันทึกสำเร็จ
+  write(ops,okMsg){
+    if(!ops.length)return Promise.resolve(true);
+    this.pending.push(ops);this.setState(build(this.pending.reduce((r,o)=>applyOps(r,o),this.rows)));
+    return this.queue(async()=>{let res;
+      try{res=await this.rpc('tt_write',{p_ops:ops})}catch(e){res={ok:false,error:'net'}}
+      const i=this.pending.indexOf(ops);if(i<0)return false;this.pending.splice(i,1);
+      if(res.ok){this.accept(res);if(okMsg)this.say(okMsg);return true}
+      if(res.error=='bad_pin'){this.kick(res.error);return false}
+      this.setState(build(this.pending.reduce((r,o)=>applyOps(r,o),this.rows)));this.rev=0;this.say(ERR[res.error]||ERR.invalid);return false;
+    });
+  }
+  // บันทึกฟอร์ม: ปิดแผ่นเมื่อสำเร็จเท่านั้น จะได้ไม่เสียสิ่งที่พิมพ์
+  async save(ops,msg,after){if(this.state.busy)return;this.setState({busy:true});const ok=await this.write(ops,msg);this.setState({busy:false,...(ok?{sheet:null,...(after||{})}:{})});return ok}
+  async join(){
+    const pin=(this.state.f.pin||'').trim();if(!/^\d{6,12}$/.test(pin))return this.say('Enter the trip PIN (6 digits or more)');
+    if(!CFG.supabaseUrl||!CFG.supabaseKey)return this.say('Setup needed: fill in config.js');
+    this.pin=pin;this.setState({busy:true});
+    try{const res=await this.queue(()=>this.rpc('tt_sync',{p_rev:0}));
+      if(!res.ok){this.pin='';this.say(ERR[res.error]||ERR.invalid)}else{store.set('auth',{pin,me:''});this.accept(res);this.setState({screen:'pick',pick:null,me:''})}
+    }catch(e){this.pin='';this.say('Cannot reach the database. Check connection and config.js')}
+    this.setState({busy:false});
+  }
+  async showImage(id){this.setState({img:{id,src:'',loading:true}});
+    try{const r=await this.rpc('tt_image',{p_id:id});if(this.state.img&&this.state.img.id==id)this.setState({img:{id,src:r.image||'',loading:false}})}catch(e){if(this.state.img&&this.state.img.id==id)this.setState({img:{id,src:'',loading:false}})}}
+  async fileTo(e,key,max){const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;try{this.setF(key,await shrink(file,max))}catch(x){this.say('Choose a JPG or PNG picture')}}
+
+  // ---------- หน้าจอ ----------
+  icon(name,spin){const L=window.lucide,h=React.createElement;let node=L&&L.icons&&L.icons[name];if(!node)return h('span',{style:{display:'inline-block',width:'1em',height:'1em'}});
+    let kids=node;if(typeof node[0]==='string')kids=node[2]||[];
+    return h('svg',{width:'1em',height:'1em',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.75,strokeLinecap:'round',strokeLinejoin:'round',style:{display:'block',flex:'none',animation:spin?'ttspin 1s linear infinite':undefined}},kids.map((k,i)=>h(k[0],{...camel(k[1]||{}),key:i})));}
+  icons(){if(this._ic)return this._ic;const o={};ICN.forEach(n=>o[n]=this.icon(n));if(window.lucide)this._ic=o;return o}
+  say(m){clearTimeout(this._tt);this.setState({toast:m});this._tt=setTimeout(()=>this.setState({toast:''}),3000)}
+  P(id){return this.state.people.find(p=>p.id==id)||{id,name:'(removed)',th:'',phone:'',role:'',av:AV[2]}}
+  av(p){return{ini:(p.name||'?').slice(0,1).toUpperCase(),avBg:p.av[0],avFg:p.av[1],name:p.name}}
+  sheet(sh,f){this._newId=null;this.setState({sheet:sh,img:null,busy:false,clash:null,moving:null,addTime:false,customT:'',editWho:null,addType:false,stay:null,bedFor:null,f:{name:'',amt:'',place:'',qty:'',role:'',th:'',phone:'',end:'',notes:'',ci:'',cinote:'',rooms:'',slip:'',...(f||{})}})}
+  setF(k,v){this.setState(s=>({f:{...s.f,[k]:v}}))}
+  tr(a){if(a.hotel)return'Check-in '+a.s+(a.od?' · out '+shortD(a.od)+' '+a.ot:'');return a.e?a.s+'–'+a.e+(a.ed&&a.ed!=a.d?' ('+shortD(a.ed)+')':''):a.s}
+  tripDays(){const{start,end}=this.state.info,out=[];for(let d=pD(start);iso(d)<=end&&out.length<31;d.setDate(d.getDate()+1))out.push(iso(d));return out}
+  balances(){const s=this.state,N={};s.people.forEach(p=>N[p.id]=0);
+    // คิดเป็นสตางค์ ยอดรวมจึงเป็นศูนย์พอดี
+    s.exps.forEach(x=>{if(x.settled)return;if(x.shares){for(const p in x.shares){const c=Math.round(x.shares[p]*100);N[p]=(N[p]||0)-c;N[x.by]=(N[x.by]||0)+c}return}const t=Math.round(x.amt*100),n=x.split.length;if(!n)return;N[x.by]=(N[x.by]||0)+t;const b=Math.floor(t/n),r=t-b*n;x.split.forEach((p,i)=>N[p]=(N[p]||0)-b-(i<r?1:0))});
+    s.pays.filter(p=>p.status=='ok').forEach(p=>{const a=Math.round(p.amt*100);N[p.from]=(N[p.from]||0)+a;N[p.to]=(N[p.to]||0)-a});
+    const cr=[],db=[];for(const k in N){if(N[k]>0)cr.push([k,N[k]]);else if(N[k]<0)db.push([k,-N[k]])}
+    cr.sort((a,b)=>b[1]-a[1]);db.sort((a,b)=>b[1]-a[1]);const out=[];
+    while(cr.length&&db.length){const m=Math.min(cr[0][1],db[0][1]);out.push({from:db[0][0],to:cr[0][0],amt:m/100});cr[0][1]-=m;db[0][1]-=m;if(!cr[0][1])cr.shift();if(!db[0][1])db.shift()}
+    for(const k in N)N[k]/=100;return{N,pairs:out}}
+  chips(key,opts,cur,toggle){return opts.map(o=>{const on=toggle?(cur||[]).includes(o.v):cur==o.v;return{label:o.label,icon:o.icon,bg:on?'var(--color-text)':'var(--color-surface)',fg:on?'var(--color-bg)':'var(--color-text)',border:on?'var(--color-text)':'transparent',pick:()=>{if(toggle){const c=this.state.f[key]||[];this.setF(key,c.includes(o.v)?c.filter(x=>x!=o.v):[...c,o.v])}else this.setF(key,o.v)}}})}
+  mapEl(visited){const M=window.TT_MAP,s=this.state;if(!M)return React.createElement('div',{style:{aspectRatio:'960/500'}});const h=React.createElement;
+    return h('svg',{viewBox:'0 0 960 500',style:{display:'block',width:'100%',height:'auto'}},h('path',{d:M.sph,fill:'var(--color-neutral-100)'}),...M.c.map(c=>{const id=String(c[0]),sel=s.selC==id;return h('path',{key:id,d:c[2],fill:id==s.info.country?'var(--color-accent)':visited.includes(id)?'var(--color-accent-2)':'var(--color-neutral-300)',stroke:sel?'var(--color-text)':'var(--color-neutral-100)',strokeWidth:sel?1.8:.6,style:{cursor:'pointer'},onClick:()=>this.setState({selC:sel?'':id})},h('title',null,c[1]))}))}
+  actRow(a){const c=CAT[a.cat]||CAT.Sightseeing,me=this.state.me;return{time:a.s,name:a.n,sub:[this.tr(a),(a.pl||'').startsWith('http')?'Map link':this.generic(a)?'':a.pl.split(',')[0],this.noBed(a).length?'⚠️ '+this.noBed(a).length+' without a bed':''].filter(Boolean).join(' · '),icon:this.icon(this.catIcon(a.cat)),icBg:c[0],icFg:c[1],going:a.who.length+' going',mine:a.who.includes(me),single:true,vote:false,open:()=>this.setState({sheet:{t:'act',id:a.id}})}}
+  vote(id){const s=this.state,a=s.acts.find(x=>x.id==id);if(!a||!a.g)return;const key=a.g+':'+s.me;this.write([a.votes.includes(s.me)?del('vote',key):put('vote',key,{act:id})])}
+  openAct(a,def){this.sheet({t:'addAct',id:a&&a.id},a?{name:a.n,day:a.d,time:a.s,end:a.e||'',place:a.pl||'',cat:a.cat,notes:a.notes||'',ci:a.ci||'',cinote:a.cinote||'',join:a.optin?'optin':'all'}:{day:def,time:'',cat:'Sightseeing',join:'all'})}
+  actForm(){const f=this.state.f;if(!(f.name||'').trim())return null;const hotel=f.cat=='Hotel',pl=(f.place||'').trim().slice(0,500),old=(this.state.sheet||{}).id&&this.state.acts.find(x=>x.id==this.state.sheet.id);
+    return{n:f.name.trim().slice(0,120),cat:f.cat,pl,url:old&&old.pl==pl?old.url||'':'',notes:(f.notes||'').trim().slice(0,1000),...(hotel?{}:{ci:(f.ci||'').trim().slice(0,40),cinote:(f.cinote||'').trim().slice(0,200)}),optin:f.join=='optin'}}
+  openUrl(u){window.open(u,'_blank','noopener')}
+  async copy(t,msg){try{await navigator.clipboard.writeText(t);this.say(msg)}catch(e){window.prompt('Copy this',t)}}
+  async saveQr(src){try{const b=await(await fetch(src)).blob(),file=new File([b],'promptpay.'+(b.type.split('/')[1]||'png'),{type:b.type});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+      const a=document.createElement('a');a.href=src;a.download=file.name;a.click();this.say('QR downloaded')}catch(e){if(e.name!='AbortError')this.say('Press and hold the QR to save it')}}
+
+  // ---------- ปุ่มและช่องกรอกที่ใช้ร่วมกัน ----------
+  btn(label,on,fn,extra){return h('button',{type:'button',onClick:fn,'aria-pressed':!!on,style:{minHeight:38,padding:'0 14px',borderRadius:999,border:'2px solid '+(on?'var(--color-text)':'transparent'),background:on?'var(--color-text)':'var(--color-surface)',color:on?'var(--color-bg)':'var(--color-text)',font:'inherit',fontSize:13,fontWeight:700,cursor:'pointer',...(extra||{})}},label)}
+  lnk(label,url){return h('a',{href:url,target:'_blank',rel:'noopener',style:{display:'inline-flex',alignItems:'center',minHeight:38,padding:'0 14px',borderRadius:999,border:'1px solid var(--color-divider)',color:'var(--color-text)',fontSize:13,fontWeight:700,textDecoration:'none'}},label)}
+  time24(label,value,onChange){const[hh,mm]=value?value.split(':'):['',''];
+    const pick=(name,cur,count,ph,off,fn)=>h('select',{'aria-label':label+' '+name,value:cur,disabled:off,onChange:e=>fn(e.target.value),style:{height:44,minWidth:72,borderRadius:999,border:'1px solid var(--color-divider)',background:'var(--color-bg)',padding:'0 12px',font:'inherit',fontSize:16,color:'var(--color-text)',opacity:off?.5:1}},h('option',{value:'',disabled:true},ph),Array.from({length:count},(_,i)=>h('option',{key:i,value:pad(i)},pad(i))));
+    return h('span',{role:'group','aria-label':label+' (24-hour)',style:{display:'flex',alignItems:'center',gap:6}},pick('hour',hh,24,'HH',false,v=>onChange(v+':'+(mm||'00'))),h('b',null,':'),pick('minute',mm,60,'MM',!hh,v=>onChange(hh+':'+v)))}
+  cats(){return [...Object.keys(CATICON),...this.state.types.filter(t=>!CATICON[t])]}
+  catIcon(c){return CATICON[c]||'Tag'}
+  nights(){const d=this.tripDays(),x=pD(d[d.length-1]);x.setDate(x.getDate()+1);return[...d,iso(x)]}
+  dayBtns(days,cur,fn,off){return h('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},days.map(d=>h(React.Fragment,{key:d},this.btn(DOW[pD(d).getDay()]+' '+pD(d).getDate(),cur==d,()=>fn(d),cur==d?null:off))))}
+
+  // ---------- เวลาแนะนำ และเวลาชนกัน ----------
+  timePicker(cat,value,onPick){const s=this.state,rec=REC[cat]||REC.Sightseeing,list=[...new Set([...rec,...s.times,...(value?[value]:[])])].sort(),off={background:'var(--color-bg)',border:'1px solid var(--color-divider)'};
+    return h('div',{key:'times',style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Suggested for '+(cat||'this activity')+' · tap + for any other time'),
+      h('div',{style:{display:'flex',gap:6,flexWrap:'wrap'}},list.map(t=>h(React.Fragment,{key:t},this.btn(t,t==value,()=>onPick(t),t==value?null:off))),h(React.Fragment,{key:'plus'},this.btn(s.addTime?'×':'+ Add time',false,()=>this.setState({addTime:!s.addTime,customT:''}),{background:'transparent',border:'2px dashed var(--color-neutral-400)'}))),
+      s.addTime?h('div',{style:{display:'flex',gap:8,alignItems:'center',flexWrap:'wrap'}},this.time24('Custom time',s.customT,v=>this.setState({customT:v})),this.btn('Use this time',true,()=>{const v=this.state.customT;if(!v)return this.say('Choose a time first');this.setState({times:[...new Set([...this.state.times,v])],addTime:false});onPick(v)})):null)}
+  endOf(a){const s=mn(a.s);if(a.hotel)return s+30;if(a.ed&&a.ed>a.d)return 1440;return a.e&&mn(a.e)>s?mn(a.e):a.e?1440:s+60}
+  clashes(n,acts){const s=mn(n.s),e=this.endOf(n);return(acts||this.state.acts).filter(x=>x.id!=n.id&&x.d==n.d&&mn(x.s)<e&&s<this.endOf(x))}
+  canVote(a){return!a.hotel&&!a.ci&&a.cat!='Transit'}
+  leaveOps(a){if(!a||!a.g)return[];const ops=a.votes.map(m=>del('vote',a.g+':'+m)),rest=this.state.acts.filter(x=>x.g==a.g&&x.id!=a.id);
+    rest.forEach(x=>{if(!this.clashes(x,rest).length)ops.push(patch('act',x.id,{g:''}),...x.votes.map(m=>del('vote',x.g+':'+m)))});return ops}
+  // รวมกิจกรรมที่ชนกันเป็นกลุ่มโหวต : คนที่เข้าร่วมอยู่รายการเดียวได้โหวตให้อัตโนมัติ
+  groupOps(n,hit){const acts=this.state.acts,groups=[...new Set(hit.map(x=>x.g).filter(Boolean))],g=groups[0]||uid('g'),inside=acts.filter(x=>x.id!=n.id&&(hit.some(y=>y.id==x.id)||(x.g&&groups.includes(x.g)))),all=[...inside,n],count={},ops=[];
+    all.forEach(x=>x.who.forEach(p=>count[p]=(count[p]||0)+1));
+    inside.forEach(x=>{if(x.g&&x.g!=g)x.votes.forEach(m=>ops.push(del('vote',x.g+':'+m)))});
+    inside.forEach(x=>{if(x.g!=g)ops.push(patch('act',x.id,{g}))});
+    this.state.people.forEach(p=>{const only=all.filter(x=>x.who.includes(p.id));if(count[p.id]==1)ops.push(put('vote',g+':'+p.id,{act:only[0].id}));else if(count[p.id]>1)ops.push(del('vote',g+':'+p.id))});
+    return{g,ops}}
+  // สร้างรายการที่กำลังจะบันทึก จากแผ่นที่เปิดอยู่ (เพิ่ม/แก้กิจกรรม, จัดวันให้ไอเดีย, ย้ายวัน)
+  draft(){const s=this.state,f=s.f,sh=s.sheet||{},all=s.people.map(p=>p.id),key=this.stayKey();
+    if(sh.t=='sched'){const w=s.wish.find(x=>x.id==sh.id);if(!w)return{error:'That idea is gone'};
+      const k=w.keep||{},id=w.aid||'from-'+w.id;let n={st:'up',notes:'From the ideas list · added by '+w.by,optin:false,...k,n:w.n,cat:w.cat,pl:w.pl||'',url:w.url||k.url||'',geo:w.geo||k.geo||null,g:''};
+      if(key){const v=this.stayNow(key),err=this.stayCheck(v);if(err)return{error:err};n={...n,...this.stayFields(v)}}
+      else{if(!f.day||!f.time)return{error:'Pick a day and time'};const dur=w.dur||90,end=mn(f.time)+dur,next=pD(f.day);next.setDate(next.getDate()+1);n={...n,d:f.day,s:f.time,e:k.ed?k.e:addMin(f.time,dur),ed:k.ed?this.shift(k.ed,diff(pD(f.day),pD(k.d))):''};if(!k.ed&&end>1439){n.e=pad(Math.floor((end-1440)/60))+':'+pad((end-1440)%60);n.ed=iso(next)}}
+      const old=s.rsvpBy[id]||{},who=w.aid?all.filter(m=>n.optin?old[m]===true:old[m]!==false):all;
+      return{n:{...n,id,who,votes:[]},ops:[del('wish',w.id)],isNew:true,msg:'Added to '+dayL(n.d)}}
+    if(sh.t=='addAct'){const a=this.actForm();if(!a)return{error:'Name the activity'};const old=sh.id&&s.acts.find(x=>x.id==sh.id);let times;
+      if(key){const v=this.stayNow(key),err=this.stayCheck(v);if(err)return{error:err};times=this.stayFields(v)}
+      else{if(!f.day||!f.time)return{error:'Pick a day and start time'};let ed='';if(f.end&&f.end<=f.time){const x=pD(f.day);x.setDate(x.getDate()+1);ed=iso(x)}times={d:f.day,s:f.time,e:f.end||'',ed,hotel:false,od:'',ot:'',rooms:[]};if(old&&old.hotel){times.ci='';times.cinote=''}}
+      const id=sh.id||(this._newId||(this._newId=uid('a'))),n={...(old||{st:'up',g:''}),...a,...times,id,who:old?old.who:a.optin?[]:all,votes:old?old.votes:[]};
+      return{n,old,isNew:!old,ops:[],msg:old?'Saved':'Added to '+dayL(n.d)}}
+    const m=s.moving,a=m&&s.acts.find(x=>x.id==m.id);if(!a||!m.t)return{error:'Pick a time'};const delta=diff(pD(m.d),pD(a.d)),dur=a.e&&!a.ed&&mn(a.e)>mn(a.s)?mn(a.e)-mn(a.s):0;
+    const n={...a,d:m.d,s:m.t};if(dur){n.e=addMin(m.t,dur)}if(a.ed)n.ed=this.shift(a.ed,delta);
+    return{n,old:a,ops:[],msg:'Moved to '+dayL(m.d)}}
+  shift(s,days){if(!s)return s;const x=pD(s);x.setDate(x.getDate()+days);return iso(x)}
+  rowData(n){const{id,who,votes,...d}=n;if(d.rooms)d.rooms=d.rooms.map(({who,o,...r})=>r);return d}
+  async submit(ok){if(this.state.busy)return;const d=this.draft();if(d.error)return this.say(d.error);const{n,old}=d,moved=!old||old.d!=n.d||old.s!=n.s||(old.e||'')!=(n.e||'')||!!old.hotel!=!!n.hotel;
+    const found=moved?this.clashes(n):[];if(found.length&&!ok)return this.setState({clash:n.d+' '+n.s});
+    const ops=[...(d.ops||[])];let vote=false;
+    if(moved&&old)ops.push(...this.leaveOps(old));
+    if(moved){n.g='';const hit=found.filter(x=>this.canVote(x));if(this.canVote(n)&&hit.length){vote=true;const base=old?{...n,who:this.baseWho(old),votes:[]}:{...n,who:[this.state.me]},r=this.groupOps(base,hit);n.g=r.g;ops.push(...r.ops)}}
+    // ห้องพัก : ย้ายชื่อห้องที่เปลี่ยน และลบการจองของห้องที่ถูกเอาออก
+    const before=[],after=[];
+    if(old&&old.rooms){old.rooms.forEach(r=>{const nr=(n.rooms||[]).find(x=>x.o===r.no||(x.o===undefined&&x.no===r.no));if(!nr)r.who.forEach(m=>before.push(del('room',n.id+':'+m)));else if(nr.no!=r.no)r.who.forEach(m=>{before.push(del('room',n.id+':'+m));after.push(put('room',n.id+':'+m,{room:nr.no}))})})}
+    const data=this.rowData(n);
+    const all=[...before,put('act',n.id,data),...after,...ops];
+    const saved=await this.save(all,vote?'Same time · everyone can now vote for one':d.msg,{planView:'timeline',tab:'plan',day:n.d,moving:null,clash:null,stay:null,addTime:false});
+    if(saved)this._newId=null}
+  baseWho(a){const r=this.state.rsvpBy[a.id]||{};return this.state.people.map(p=>p.id).filter(m=>a.optin?r[m]===true:r[m]!==false)}
+  clashBox(){const s=this.state;if(!s.clash)return null;const d=this.draft();if(d.error||s.clash!=d.n.d+' '+d.n.s)return null;const found=this.clashes(d.n);if(!found.length)return null;const vote=this.canVote(d.n)&&found.some(x=>this.canVote(x));
+    return h('div',{key:'clash',role:'alert',ref:el=>{if(el&&!el.dataset.seen){el.dataset.seen='1';setTimeout(()=>el.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}},style:{display:'flex',flexDirection:'column',gap:10,padding:14,borderRadius:24,background:'var(--color-accent-100)',border:'2px solid var(--color-accent)'}},
+      h('div',{style:{fontWeight:700,fontSize:15,color:'var(--color-accent-900)'}},'⚠️ Time clash. Confirm?'),h('div',{style:{fontSize:13}},found.map(x=>h('div',{key:x.id},'• '+x.n+' · '+this.tr(x)))),
+      h('div',{style:{fontSize:12,color:'var(--color-neutral-800)'}},vote?'If you confirm, they show side by side and everyone votes for one. Anyone already going to more than one has to choose.':'If you confirm, both stay in the plan and each person chooses which to join.'),
+      h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},this.btn('Confirm',true,()=>this.submit(true)),this.btn('Pick another time',false,()=>this.setState({clash:null}),{background:'var(--color-bg)'})))}
+
+  // ---------- ย้ายวัน / ย้ายไป Ideas / เลือกคน ----------
+  async toIdeas(a){const dur=a.e&&!a.ed&&mn(a.e)>mn(a.s)?mn(a.e)-mn(a.s):60,{id,...keep}=this.rowData({...a,who:[],votes:[],g:''});
+    const w={n:a.n,cat:a.cat,pl:a.pl||'',url:a.url||'',geo:a.geo||null,dur,by:this.P(this.state.me).name,aid:a.id,keep};
+    await this.save([...this.leaveOps(a),put('wish','idea-'+a.id,w),del('act',a.id)],'Moved to Ideas',{tab:'plan',planView:'ideas',moving:null,clash:null})}
+  moveBox(a){const s=this.state,m=s.moving&&s.moving.id==a.id?s.moving:null,pick=x=>this.setState({moving:x,clash:null,addTime:false}),soft={background:'var(--color-surface)'};
+    return h('div',{key:'move',style:{display:'flex',flexDirection:'column',gap:10}},h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},
+      this.btn(a.hotel?'Edit stay & rooms':'Change day or time',!!m,()=>{if(a.hotel){this.setState({stay:null,moving:null});return this.openAct(a)}pick(m?null:{id:a.id,d:a.d,t:a.s})},m?null:soft),this.btn('Move to Ideas',false,()=>this.toIdeas(a),soft)),
+      m?h('div',{style:{display:'flex',flexDirection:'column',gap:10,padding:14,borderRadius:24,background:'var(--color-surface)'}},this.dayBtns(this.tripDays(),m.d,d=>pick({...m,d}),{background:'var(--color-bg)'}),h('div',{style:{fontSize:14,fontWeight:700}},'Start time'),this.timePicker(a.cat,m.t,t=>pick({...m,t})),this.clashBox(),this.btn('Save new day and time',true,()=>this.submit(false))):null)}
+  setGoing(a,ids,on,msg){const ops=[];ids.forEach(p=>{const k=a.id+':'+p;
+      if(a.g){if(on)ops.push(put('vote',a.g+':'+p,{act:a.id}));else if(a.votes.includes(p))ops.push(del('vote',a.g+':'+p))}
+      else ops.push(put('rsvp',k,{in:on}));
+      if(!on&&a.rooms&&a.rooms.some(r=>r.who.includes(p)))ops.push(del('room',k))});
+    return this.write(ops,msg)}
+  peopleBox(a){const s=this.state,open=s.editWho==a.id,off={background:'var(--color-bg)'},all=s.people.map(p=>p.id),every=all.every(p=>a.who.includes(p));
+    return h('div',{key:'ppl',style:{display:'flex',flexDirection:'column',gap:10}},this.btn(open?'Done choosing people':'+ Add or remove people',open,()=>this.setState({editWho:open?null:a.id}),open?null:{background:'var(--color-surface)',alignSelf:'flex-start'}),
+      open?h('div',{role:'group','aria-label':'Choose who is going',style:{display:'flex',flexDirection:'column',gap:10,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Tap a name to add or remove them.'+(a.g?' Adding someone here moves their vote to this option.':'')+(a.rooms?' Removing someone also frees their bed.':'')),
+        h('div',{style:{display:'flex',flexWrap:'wrap',gap:6}},s.people.map(p=>{const on=a.who.includes(p.id);return h(React.Fragment,{key:p.id},this.btn((on?'✓ ':'+ ')+p.name+(p.id==s.me?' (you)':''),on,()=>this.setGoing(a,[p.id],!on),on?null:off))})),
+        every?null:this.btn('Add everyone ('+all.length+')',false,()=>this.setGoing(a,all.filter(p=>!a.who.includes(p)),true,'Everyone added'),{background:'transparent',border:'2px dashed var(--color-neutral-400)'})):null)}
+
+  // ---------- ประเภทที่เพิ่มเอง ----------
+  typeBox(){const s=this.state;const add=()=>{const name=(this.state.f.newType||'').trim().replace(/\s+/g,' ').replace(/:/g,' ').slice(0,24);if(!name)return this.say('Name the type');const same=this.cats().find(k=>k.toLowerCase()==name.toLowerCase());this.setF('cat',same||name);this.setF('newType','');this.setState({addType:false,clash:null});if(!same)this.write([put('type',name,{})],'Type added: '+name)};
+    return h('div',{key:'types',style:{display:'flex',gap:8,flexWrap:'wrap'}},this.btn(s.addType?'×':'+ Add type',false,()=>this.setState({addType:!s.addType}),{minHeight:40,background:'transparent',border:'2px dashed var(--color-neutral-400)'}),
+      s.addType?h('div',{style:{display:'flex',gap:8,width:'100%'}},h('input',{type:'text','aria-label':'New type name',placeholder:'e.g. Massage, Temple',maxLength:24,value:s.f.newType||'',onChange:e=>this.setF('newType',e.target.value),style:{...FIELD,flex:1,background:'var(--color-surface)'}}),this.btn('Add',true,add)):null)}
+
+  // ---------- ที่พักและเตียง ----------
+  noBed(a){return a&&a.hotel&&a.rooms&&a.rooms.length?a.who.filter(p=>!a.rooms.some(r=>r.who.includes(p))):[]}
+  roomName(r){return r.no+(r.bed?' · '+r.bed:'')}
+  takeRoom(a,r,p){if(!r.who.includes(p)&&r.who.length>=r.cap)return this.say('That room is full');this.setState({bedFor:null});this.write([put('room',a.id+':'+p,{room:r.no})],p==this.state.me?'You’re in '+r.no:this.P(p).name+' is in '+r.no)}
+  bedBox(a){if(!a.hotel||!a.rooms||!a.rooms.length)return null;const s=this.state,miss=this.noBed(a);if(!miss.length)return null;
+    const mine=miss.includes(s.me),sel=miss.includes(s.bedFor)?s.bedFor:mine?s.me:miss[0],free=a.rooms.reduce((t,r)=>t+Math.max(r.cap-r.who.length,0),0),name=p=>p==s.me?'You':this.P(p).name,off={background:'var(--color-bg)'};
+    return h('div',{key:'bed'+a.id+(mine?'me':''),role:'alert',style:{display:'flex',flexDirection:'column',gap:10,padding:14,borderRadius:24,background:'var(--color-accent-100)',border:'2px solid var(--color-accent)'}},
+      h('div',{style:{fontWeight:700,fontSize:15,color:'var(--color-accent-900)'}},mine?'⚠️ You don’t have a bed yet. Pick a room.':'⚠️ '+miss.length+(miss.length==1?' person has':' people have')+' no bed yet'),
+      miss.length>1||!mine?h('div',{style:{display:'flex',flexDirection:'column',gap:6}},h('div',{style:{fontSize:12}},'No bed yet · tap a name, then a room'),h('div',{style:{display:'flex',flexWrap:'wrap',gap:6}},miss.map(p=>h(React.Fragment,{key:p},this.btn(name(p),p==sel,()=>this.setState({bedFor:p}),p==sel?null:off))))):null,
+      h('div',{style:{fontSize:13,fontWeight:700}},'Room for '+name(sel)),
+      h('div',{style:{display:'flex',flexDirection:'column',gap:6}},a.rooms.map((r,i)=>{const left=r.cap-r.who.length;return h(React.Fragment,{key:i},this.btn(this.roomName(r)+' · '+(left>0?left+' left':'full'),false,()=>this.takeRoom(a,r,sel),{...off,opacity:left>0?1:.5,textAlign:'left',padding:'8px 14px'}))})),
+      miss.length>free?h('div',{style:{fontSize:12,fontWeight:700,color:'var(--color-accent-900)'}},'Not enough beds: '+(miss.length-free)+' more needed. Add a room in Edit stay & rooms.'):null)}
+  bedBanner(){const s=this.state,list=s.acts.filter(a=>this.noBed(a).includes(s.me));if(!list.length)return null;return h('div',{key:'banner',style:{display:'flex',flexDirection:'column',gap:6,padding:'0 16px 10px'}},list.map(a=>h(React.Fragment,{key:a.id},this.btn('⚠️ No bed yet at '+a.n+' ('+shortD(a.d)+') · Pick a room',false,()=>this.setState({sheet:{t:'act',id:a.id}}),{background:'var(--color-accent-100)',border:'2px solid var(--color-accent)',padding:'10px 14px'}))))}
+  stayKey(){const s=this.state,sh=s.sheet||{};if(sh.t=='addAct')return s.f.cat=='Hotel'?'add:'+(sh.id||''):null;if(sh.t=='sched'){const w=s.wish.find(x=>x.id==sh.id);return w&&w.cat=='Hotel'?'sched:'+w.id:null}return null}
+  stayFrom(a,d){const days=this.tripDays(),delta=a&&a.d&&d?diff(pD(d),pD(a.d)):0,inD=d||(a&&a.d)||days[0];return{inD,inT:(a&&a.s)||'',outD:a&&a.od?this.shift(a.od,delta):this.shift(inD,1),outT:(a&&a.ot)||'',rooms:a&&a.rooms&&a.rooms.length?a.rooms.map(r=>({...r,o:r.no})):[{no:'',bed:'',cap:2}]}}
+  stayNow(key){const s=this.state;if(s.stay&&s.stay.key==key)return s.stay;const sh=s.sheet||{};if(sh.t=='sched'){const w=s.wish.find(x=>x.id==sh.id),k=w&&w.keep;return{key,...this.stayFrom(k?{...k}:null,s.f.day)}}
+    const a=sh.id&&s.acts.find(x=>x.id==sh.id);return{key,...this.stayFrom(a&&a.hotel?a:null,a&&a.hotel?null:s.f.day)}}
+  stayCheck(v){if(!v.inT)return'Add the check-in time';if(!v.outT)return'Add the check-out time';if(v.outD<v.inD||(v.outD==v.inD&&v.outT<=v.inT))return'Check-out must be after check-in';const names=v.rooms.map(r=>(r.no||'').trim());if(names.some(x=>!x))return'Name every room type';if(new Set(names).size!=names.length)return'Give each room a different name';const over=v.rooms.find(r=>(r.who||[]).length>r.cap);if(over)return over.no+' has more people than it sleeps';return''}
+  stayFields(v){return{d:v.inD,s:v.inT,e:'',ed:'',hotel:true,od:v.outD,ot:v.outT,ci:'Hotel',cinote:'Check-out '+shortD(v.outD)+', '+v.outT,rooms:v.rooms.map(r=>({...r,no:r.no.trim().slice(0,60),bed:(r.bed||'').trim().slice(0,40)}))}}
+  stayForm(){const key=this.stayKey();if(!key)return null;const v=this.stayNow(key),set=p=>this.setState({stay:{...v,...p},clash:null}),room=(i,p)=>set({rooms:v.rooms.map((r,j)=>j==i?{...r,...p}:r)}),off={background:'var(--color-bg)'};
+    const box={display:'flex',flexDirection:'column',gap:10,padding:14,borderRadius:24,background:'var(--color-surface)'},title={fontWeight:700,fontSize:14},chips={display:'flex',gap:6,flexWrap:'wrap'};
+    const when=(label,dk,tk,days)=>h('div',{role:'group','aria-label':label,style:box},h('div',{style:title},label),this.dayBtns(days,v[dk],d=>{const n=Math.max(diff(pD(v.outD),pD(v.inD)),0),last=this.nights().pop();set(dk=='inD'?{inD:d,outD:[this.shift(d,n),last].sort()[0]}:{outD:d})},off),h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,fontSize:13}},label+' time',this.time24(label+' time',v[tk],t=>set({[tk]:t}))));
+    const nights=diff(pD(v.outD),pD(v.inD)),beds=v.rooms.reduce((t,r)=>t+r.cap,0),BEDS=['1 King','1 Queen','2 Single','1 Single','2 King','1 King + 1 Single'];
+    return h('div',{key:'stay',style:{display:'flex',flexDirection:'column',gap:10}},when('Check-in','inD','inT',this.tripDays()),when('Check-out','outD','outT',this.nights()),h('div',{style:{fontSize:13,color:'var(--color-neutral-700)'}},nights>0?nights+(nights==1?' night':' nights'):'Same day'),
+      h('div',{style:title},'Rooms · '+v.rooms.length+' · sleeps '+beds),
+      v.rooms.map((r,i)=>h('div',{key:i,role:'group','aria-label':'Room '+(i+1),style:box},h('input',{type:'text','aria-label':'Room type',placeholder:'Room type, e.g. Deluxe',value:r.no,onChange:e=>room(i,{no:e.target.value}),style:FIELD}),h('div',{style:{fontSize:12,fontWeight:700}},'Beds'),h('div',{style:chips},BEDS.map(b=>h(React.Fragment,{key:b},this.btn(b,r.bed==b,()=>room(i,{bed:r.bed==b?'':b}),r.bed==b?null:off)))),h('input',{type:'text','aria-label':'Other bed setup',placeholder:'Or type the bed setup',value:BEDS.includes(r.bed)?'':r.bed||'',onChange:e=>room(i,{bed:e.target.value}),style:FIELD}),
+        h('div',{style:{display:'flex',alignItems:'center',gap:10}},h('span',{style:{flex:1,fontSize:13,fontWeight:700}},'Sleeps '+r.cap+(r.cap==1?' person':' people')),this.btn('−',false,()=>room(i,{cap:Math.max(1,r.cap-1)}),{...off,minWidth:44}),this.btn('+',false,()=>room(i,{cap:Math.min(30,r.cap+1)}),{...off,minWidth:44})),
+        r.who&&r.who.length?h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'In this room: '+r.who.map(p=>this.P(p).name).join(', ')):null,
+        v.rooms.length>1?this.btn('Remove room',false,()=>set({rooms:v.rooms.filter((q,j)=>j!=i)}),{background:'transparent',alignSelf:'flex-start'}):null)),
+      this.btn('+ Add room',false,()=>set({rooms:[...v.rooms,{no:'',bed:'',cap:2}]}),{background:'transparent',border:'2px dashed var(--color-neutral-400)',minHeight:44}))}
+  timeForm(){const s=this.state,f=s.f,off={background:'var(--color-bg)'};if(this.stayKey())return this.stayForm();
+    const sched=(s.sheet||{}).t=='sched',w=sched&&s.wish.find(x=>x.id==s.sheet.id),cat=sched?w&&w.cat:f.cat,pick=(k,v)=>{this.setF(k,v);this.setState({clash:null})};
+    return h('div',{key:'when',style:{display:'flex',flexDirection:'column',gap:10}},h('div',{style:{fontWeight:700,fontSize:14}},'Day'),this.dayBtns(this.tripDays(),f.day,d=>pick('day',d)),h('div',{style:{fontWeight:700,fontSize:14}},'Start time'),this.timePicker(cat,f.time,t=>pick('time',t)),
+      sched?null:h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,flexWrap:'wrap'}},h('span',{style:{fontWeight:700,fontSize:14}},'End (optional)'),h('span',{style:{display:'flex',gap:8,alignItems:'center'}},this.time24('End time',f.end,v=>pick('end',v)),f.end?this.btn('Clear',false,()=>pick('end',''),off):null)),
+      f.end&&f.time&&f.end<=f.time&&!sched?h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Ends the next day'):null)}
+
+  // ---------- สถานที่ : แผนที่ รูป หมุด ----------
+  generic(p){const c=this.state.info.city;return!p.pl||p.pl==c}
+  mapQ(p){const city=this.state.info.city,link=/^https:\/\//.test(p.pl||''),base=link||this.generic(p)?p.n:p.pl;return encodeURIComponent(p.cat=='Transit'||base.toLowerCase().replace(/ /g,'').includes(city.toLowerCase().replace(/ /g,''))?base:base+', '+city)}
+  mapUrl(p){if(/^https:\/\//.test(p.url||''))return p.url;if(/^https:\/\//.test(p.pl||''))return p.pl;return'https://www.google.com/maps/search/?api=1&query='+this.mapQ(p)}
+  placeKey(p){return(this.generic(p)||/^https:/.test(p.pl)?p.n:p.pl).trim().toLowerCase().slice(0,200)}
+  img(id){const c=this._imgs||(this._imgs={});if(c[id]===undefined){c[id]=null;this.rpc('tt_image',{p_id:id}).then(r=>{if(r.ok){c[id]=r.image||'';this.setState({tick:Date.now()})}else delete c[id]}).catch(()=>{delete c[id]})}return c[id]}
+  async addPhotos(key,e){const files=Array.from(e.target.files||[]);e.target.value='';if(!files.length)return;const have=this.state.photos.filter(x=>x.k==key).length,room=5-have;if(room<=0)return this.say('Up to 5 photos per place');
+    let n=0;this.say('Adding photos…');for(const f of files.slice(0,room)){let src;try{src=await shrink(f,900)}catch(x){continue}const id=uid('f');(this._imgs||(this._imgs={}))['ph:'+id]=src;if(await this.write([put('image','ph:'+id,{image:src}),put('photo',id,{k:key,by:this.state.me})]))n++;else break}
+    if(n)this.say(files.length>room?'Up to 5 photos per place':n+(n==1?' photo added':' photos added'));else this.say('Couldn’t add that photo')}
+  photoBox(a){if(a.cat=='Transit')return null;const key=this.placeKey(a),list=this.state.photos.filter(x=>x.k==key),slide=(e,d)=>{const g=e.currentTarget.closest('[data-photos]').querySelector('[data-gallery]');if(g)g.scrollBy({left:d*(g.clientWidth*.82+8),behavior:'smooth'})},round={minWidth:32,minHeight:32,padding:0};
+    return h('div',{key:'photos','data-photos':'1',style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between'}},h('span',{style:{fontWeight:700,fontSize:15}},'See the place'),h('span',{style:{display:'flex',alignItems:'center',gap:6,fontSize:12,color:'var(--color-neutral-700)'}},list.length+'/5 photos',list.length>1?h(React.Fragment,null,this.btn('‹',false,e=>slide(e,-1),round),this.btn('›',false,e=>slide(e,1),round)):null)),
+      list.length?h('div',{'data-gallery':'1',style:{display:'flex',gap:8,overflowX:'auto',scrollSnapType:'x mandatory',scrollbarWidth:'none',borderRadius:24}},list.map((x,i)=>{const src=this.img('ph:'+x.id);return h('button',{key:x.id,type:'button','aria-label':'Photo '+(i+1)+' of '+list.length,onClick:()=>src&&this.setState({img:{id:'ph:'+x.id,src,loading:false,photo:x.id}}),style:{flex:'none',width:list.length>1?'82%':'100%',height:180,padding:0,border:0,borderRadius:24,overflow:'hidden',background:'var(--color-surface)',scrollSnapAlign:'start',cursor:'pointer'}},src?h('img',{src,alt:a.n+' photo '+(i+1),style:{width:'100%',height:'100%',objectFit:'cover',display:'block'}}):'Loading…')})):h('div',{style:{padding:18,borderRadius:24,border:'2px dashed var(--color-neutral-400)',textAlign:'center',fontSize:13,color:'var(--color-neutral-700)'}},'No photos yet. Look on Google, then add 3–5 so friends can see it here.'),
+      h('div',{style:{display:'flex',flexWrap:'wrap',gap:8}},list.length<5?h('label',{style:{position:'relative',minHeight:38,padding:'0 14px',borderRadius:999,fontSize:13,fontWeight:700,cursor:'pointer',display:'inline-flex',alignItems:'center',background:'var(--color-accent)',color:'var(--color-bg)'}},'+ Add photos',h('input',{type:'file',accept:'image/*',multiple:true,onChange:e=>this.addPhotos(key,e),style:{position:'absolute',inset:0,width:'100%',height:'100%',opacity:0,cursor:'pointer'}})):null,this.lnk('Photos on Google','https://www.google.com/search?tbm=isch&q='+this.mapQ(a))))}
+  parseGeo(v){const m=String(v||'').split(/[ ,]+/).filter(Boolean).map(Number);return m.length==2&&Math.abs(m[0])<=90&&Math.abs(m[1])<=180?m:null}
+  pinCard(it,kind){const g=it.geo,tags=it.tags||{};
+    return h('div',{key:'pin'+it.id+(g||''),style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:14}},g?'Pinned on the map':'No map pin yet'),
+      h('div',{style:{display:'flex',gap:8}},h('input',{'aria-label':'Latitude and longitude',placeholder:'18.7883, 98.9853',defaultValue:g?g.join(', '):'',style:{...FIELD,flex:1}}),this.btn('Save pin',true,e=>{const v=this.parseGeo(e.currentTarget.previousSibling.value);if(!v)return this.say('Paste lat, lng from Google Maps');this.write([patch(kind,it.id,{geo:v})],'Pin saved')})),
+      h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'In Google Maps, press and hold the spot, then copy the two numbers.'),
+      kind=='wish'?h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},[['g','Fits a big group'],['p','Has parking']].map(([k,l])=>h(React.Fragment,{key:k},this.btn(l,!!tags[k],()=>this.write([patch('wish',it.id,{tags:{...tags,[k]:!tags[k]}})]),tags[k]?null:{background:'var(--color-bg)'})))):null)}
+
+  // ---------- ถึงแล้ว และตำแหน่งเพื่อน ----------
+  arriveCard(key,place,total){const s=this.state,list=(s.arrived[key]||[]),had=list.includes(s.me);
+    return h('div',{key:'arr'+key,style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-accent-2-100)'}},h('div',{style:{fontWeight:700,fontSize:14}},(key=='trip'?'Arrived in '+place+' · ':'Arrived ')+list.length+(total?'/'+total:'')),h('div',{style:{fontSize:13,color:'var(--color-neutral-800)'}},list.length?list.map(p=>p==s.me?'You':this.P(p).name).join(', '):'Nobody yet'),
+      this.btn(had?'Undo my arrival':'I’m here · tell the group',!had,()=>this.write([had?del('arrive',key+':'+s.me):put('arrive',key+':'+s.me,{at:Date.now()})],had?'':'Friends will see it when they open the app'),{minHeight:46,...(had?{background:'var(--color-bg)'}:{})}))}
+  arrivalNews(prev,next){const old=new Set(prev.filter(r=>r.kind=='arrive').map(r=>r.id)),fresh=next.filter(r=>r.kind=='arrive'&&!old.has(r.id)&&!r.id.endsWith(':'+this.state.me)&&Date.now()-r.data.at<36e5*12);if(!fresh.length)return;
+    const names=fresh.map(r=>{const[k,m]=r.id.split(':'),p=next.find(x=>x.kind=='member'&&x.id==m),a=k=='trip'?null:next.find(x=>x.kind=='act'&&x.id==k);return(p?p.data.name:'Someone')+' arrived at '+(k=='trip'?this.state.info.city:a?a.data.n:'the spot')});
+    clearTimeout(this._pt);this.setState({push:names.join(' · ')});this._pt=setTimeout(()=>this.setState({push:null}),8000)}
+  pushEl(){const p=this.state.push;return p?h('div',{role:'status',onClick:()=>this.setState({push:null}),style:{position:'absolute',left:12,right:12,top:12,zIndex:110,padding:'12px 16px',borderRadius:22,background:'var(--color-neutral-900)',color:'var(--color-neutral-100)',boxShadow:'var(--shadow-lg)',cursor:'pointer',fontWeight:700,fontSize:14}},p):null}
+  locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return no(new Error('none'));navigator.geolocation.getCurrentPosition(p=>ok([+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5)]),no,{enableHighAccuracy:true,timeout:12000,maximumAge:30000})})}
+  async sendLoc(force){if(!this.state.share||!this.pin||!this.state.me||document.hidden||this._locating)return;this._locating=true;
+    try{const g=await this.locate();if(!this.state.share)return;this.setState({myGeo:g});const last=this._sent;if(force||!last||Date.now()-last.at>3e5||far(last.g,g)>.05){this._sent={g,at:Date.now()};await this.write([put('loc',this.state.me,{lat:g[0],lng:g[1],at:Date.now()})],force?'Friends can see your location':'')}}
+    catch(e){if(e&&e.code==1){this.setShare(false);this.say('Location is blocked. Allow it in iPhone Settings.')}else if(force)this.say('Couldn’t get your location')}finally{this._locating=false}}
+  setShare(on){const me=this.state.me;store.set('share',on?me:'');this._sent=null;this.setState({share:on},()=>{if(on)this.sendLoc(true);else if(this.state.locs[me])this.write([del('loc',me)],'Location sharing stopped')})}
+  friends(){const s=this.state;return s.people.filter(p=>p.id!=s.me&&s.locs[p.id]&&Date.now()-s.locs[p.id].at<108e5).map(p=>({p,g:[s.locs[p.id].lat,s.locs[p.id].lng],min:Math.max(0,Math.round((Date.now()-s.locs[p.id].at)/6e4))}))}
+  shareCard(){const s=this.state,fr=this.friends();
+    return h('div',{key:'loc',style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:14}},s.share?'You’re sharing your location':'Share my location'),
+      h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Only people with the trip PIN can see it. It updates only while this app is open, and stays visible up to 3 hours.'),
+      fr.map(f=>h('div',{key:f.p.id,style:{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,fontSize:13}},h('span',null,f.p.name+' · '+(f.min<1?'just now':f.min+' min ago')),this.lnk('Open map','https://www.google.com/maps/search/?api=1&query='+f.g.join(',')))),
+      this.btn(s.share?'Stop sharing':'Share my location',!s.share,()=>this.setShare(!s.share),{minHeight:44,...(s.share?{background:'var(--color-bg)'}:{})}))}
+  mapView(day){const s=this.state,L=s.acts.filter(a=>a.d==day).sort((a,b)=>a.s.localeCompare(b.s)),P=L.filter(a=>a.geo),un=L.filter(a=>!a.geo),fr=this.friends(),me=s.share&&s.myGeo,pts=[...P.map(a=>a.geo),...fr.map(f=>f.g),...(me?[me]:[])],W=340,H=300,m=34,nodes=[];let svg=null;
+    if(pts.length){const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),cy=(Math.min(...la)+Math.max(...la))/2,cx=(Math.min(...lo)+Math.max(...lo))/2,sc=Math.min((W-2*m)/Math.max((Math.max(...lo)-Math.min(...lo))*105.3,.8),(H-2*m)/Math.max((Math.max(...la)-Math.min(...la))*111,.8)),xy=p=>[W/2+(p[1]-cx)*105.3*sc,H/2-(p[0]-cy)*111*sc],placed=[];
+      for(let i=1;i<6;i++)nodes.push(h('path',{key:'g'+i,d:'M0 '+i*H/6+'H'+W+'M'+i*W/6+' 0V'+H,stroke:'var(--color-neutral-300)',fill:'none'}));
+      const pos=P.map(a=>{let[x,y]=xy(a.geo),n=0;while(placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<22)&&n<8){x+=15;y-=13;n++}x=Math.max(16,Math.min(W-16,x));y=Math.max(16,Math.min(H-16,y));placed.push([x,y]);return[x,y]});
+      if(pos.length>1)nodes.push(h('polyline',{key:'r',points:pos.map(p=>p.join(',')).join(' '),fill:'none',stroke:'var(--color-neutral-700)',strokeWidth:2,strokeDasharray:'5 5'}));
+      pos.forEach((p,i)=>{const a=P[i],c=CAT[a.cat]||CAT.Sightseeing,on=s.pin==a.id;nodes.push(h('g',{key:a.id,role:'button',tabIndex:0,'aria-label':(i+1)+'. '+a.n,onClick:()=>this.setState({pin:a.id}),style:{cursor:'pointer'}},h('circle',{cx:p[0],cy:p[1],r:on?16:13,fill:c[0],stroke:on?'var(--color-text)':'#fff',strokeWidth:on?3:2}),h('text',{x:p[0],y:p[1]+4,textAnchor:'middle',fontSize:12,fontWeight:700,fill:c[1]},i+1)))});
+      fr.forEach(f=>{const[x,y]=xy(f.g);nodes.push(h('g',{key:'f'+f.p.id},h('circle',{cx:x,cy:y,r:9,fill:'var(--color-accent-2-700)',stroke:'#fff',strokeWidth:2}),h('text',{x,y:y+3.5,textAnchor:'middle',fontSize:10,fontWeight:700,fill:'#fff'},f.p.name.slice(0,1))))});
+      if(me){const[x,y]=xy(me);nodes.push(h('g',{key:'me'},h('circle',{cx:x,cy:y,r:15,fill:'#2f6fe0',opacity:.2}),h('circle',{cx:x,cy:y,r:7,fill:'#2f6fe0',stroke:'#fff',strokeWidth:2.5})))}
+      svg=h('svg',{viewBox:'0 0 '+W+' '+H,style:{display:'block',width:'100%',borderRadius:28,background:'var(--color-surface)'}},...nodes)}
+    const sel=P.find(a=>a.id==s.pin);
+    return h('div',{key:'mapview',style:{display:'flex',flexDirection:'column',gap:10,padding:'0 16px'}},svg||h('div',{style:{padding:24,textAlign:'center',borderRadius:24,border:'2px dashed var(--color-neutral-400)',fontSize:14}},'No pins for this day yet. Open an activity and save its pin.'),
+      h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Sketch map from the pins you add in each activity. Not a street map.'),
+      sel?h('div',{style:{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center'}},h('b',{style:{width:'100%'}},sel.n),this.btn('Details',true,()=>this.setState({sheet:{t:'act',id:sel.id}})),this.lnk('Google Maps',this.mapUrl(sel))):null,
+      P.map((a,i)=>h(React.Fragment,{key:a.id},this.btn((i+1)+'. '+a.s+' '+a.n,s.pin==a.id,()=>this.setState({pin:a.id}),{textAlign:'left',padding:'8px 14px'}))),
+      un.length?h('div',{style:{fontSize:13,fontWeight:700}},'No pin yet'):null,un.map(a=>h(React.Fragment,{key:a.id},this.btn(a.s+' '+a.n,false,()=>this.setState({sheet:{t:'act',id:a.id}}),{textAlign:'left',padding:'8px 14px',background:'transparent',border:'1px dashed var(--color-neutral-400)'}))),
+      this.shareCard())}
+  nowBtn(){return h('div',{key:'now',style:{padding:'0 16px 12px'}},this.btn('✨ Free right now? Find somewhere nearby',true,()=>this.sheet({t:'now'}),{width:'100%',minHeight:46,background:'var(--color-accent)',borderColor:'var(--color-accent)',color:'var(--color-bg)'}))}
+  nowView(day){const s=this.state,me=s.here=='me'?s.myGeo:HERE[s.here]&&HERE[s.here][1],f=s.filters;
+    const L=s.wish.map(w=>{const km=me&&w.geo?far(me,w.geo)*1.3:null;return{w,km,min:km==null?null:Math.max(1,Math.round(km*1000/75)),t:w.tags||{}}}).filter(x=>(!f.includes('short')||(x.min!=null&&x.min<=5))&&(!f.includes('walk')||(x.min!=null&&x.min<=15))&&(!f.includes('group')||x.t.g)&&(!f.includes('park')||x.t.p)).sort((a,b)=>(a.km==null?1e9:a.km)-(b.km==null?1e9:b.km));
+    const useMe=async()=>{this.say('Finding you…');try{const g=await this.locate();this.setState({myGeo:g,here:'me',toast:''})}catch(e){this.say('Couldn’t get your location')}};
+    const row=x=>h('div',{key:x.w.id,style:{display:'flex',flexDirection:'column',gap:6,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:15}},x.w.n),h('div',{style:{fontSize:13,color:'var(--color-neutral-700)'}},x.km==null?(x.w.geo?'Choose where you are to see distance':'No map pin yet'):(x.km<1?Math.round(x.km*100)*10+' m':x.km.toFixed(1)+' km')+(x.min<=30?' · about '+x.min+' min walk':' · better by car')),h('div',{style:{fontSize:12,fontWeight:700,color:'var(--color-accent-2-800)'}},[x.t.g?'Big group OK':'',x.t.p?'Parking':'',durL(x.w.dur||90)].filter(Boolean).join(' · ')),h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},this.btn('Add to plan',true,()=>this.sheet({t:'sched',id:x.w.id},{day,time:''})),this.lnk('Google Maps',this.mapUrl(x.w))));
+    return h('div',{key:'nowv',style:{display:'flex',flexDirection:'column',gap:10}},h('div',{style:{fontFamily:'var(--font-heading)',fontSize:23}},'What can we do now?'),h('div',{style:{fontSize:13,color:'var(--color-neutral-700)'}},'Ideas from your list, nearest first. Distances are rough. Tap Add to plan to set an idea’s pin and tags.'),h('div',{style:{fontWeight:700,fontSize:14}},'Where are you?'),
+      h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},this.btn('📍 My location',s.here=='me',useMe),Object.keys(HERE).map(k=>h(React.Fragment,{key:k},this.btn(HERE[k][0],s.here==k,()=>this.setState({here:k}))))),h('div',{style:{fontWeight:700,fontSize:14}},'Filters'),h('div',{style:{display:'flex',flexWrap:'wrap',gap:8}},FILTERS.map(([k,l])=>h(React.Fragment,{key:k},this.btn(l,f.includes(k),()=>this.setState({filters:f.includes(k)?f.filter(v=>v!=k):[...f,k]}))))),L.map(row),L.length?null:h('div',{style:{padding:20,textAlign:'center',borderRadius:24,border:'2px dashed var(--color-neutral-400)',fontSize:14}},s.wish.length?'Nothing matches. Try removing a filter.':'No ideas yet. Add some in the Ideas tab.'))}
+
+  // ---------- สรุปทริปสำหรับแชร์ ----------
+  summary(){const s=this.state,esc=v=>String(v).replace(/&/g,'&amp;').replace(/[<]/g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),T=[],H=[],link=(label,u)=>'<a href="'+esc(u)+'">'+esc(label)+'</a>',days=this.tripDays();
+    const head=s.info.name+' · '+shortD(days[0])+' – '+shortD(days[days.length-1])+', '+pD(days[0]).getFullYear(),sub=s.people.length+' travelers · '+s.info.city;T.push(head,sub);H.push('<h1>'+esc(head)+'</h1><p>'+esc(sub)+'</p>');
+    days.forEach((d,i)=>{const L=s.acts.filter(a=>a.d==d).sort((a,b)=>a.s.localeCompare(b.s)),title='Day '+(i+1)+' · '+dayL(d);T.push('',title);H.push('<h2>'+esc(title)+'</h2>');if(!L.length){T.push('No plans yet');H.push('<p>No plans yet</p>');return}
+      H.push('<ul>');const stops=[],seen={};let voted=false;L.forEach(a=>{const line=this.tr(a)+'  '+a.n+(a.g?' (option, group vote)':''),url=a.cat=='Transit'?'':this.mapUrl(a);T.push('• '+line);if(url)T.push('  Map: '+url);H.push('<li>'+esc(line)+(url?' · '+link('Map',url):'')+'</li>');
+        let p=a;if(a.g){if(seen[a.g])return;seen[a.g]=1;voted=true;p=L.filter(x=>x.g==a.g).sort((x,y)=>y.votes.length-x.votes.length)[0]}if(p.cat!='Transit'){const q=p.geo?p.geo.join(','):this.mapQ(p);if(stops[stops.length-1]!=q)stops.push(q)}});H.push('</ul>');
+      const parts=[];for(let k=0;k<stops.length-1;k+=4)parts.push(stops.slice(k,k+5));parts.forEach((p,n)=>{const u='https://www.google.com/maps/dir/?api=1&origin='+p[0]+'&destination='+p[p.length-1]+(p.length>2?'&waypoints='+p.slice(1,-1).join('%7C'):''),label='Route'+(parts.length>1?' part '+(n+1)+' of '+parts.length:'')+(voted?' (uses the leading vote option)':'');T.push(label+': '+u);H.push('<p>'+link(label+' in Google Maps',u)+'</p>')})});
+    return{text:T.join('\n'),html:H.join('')}}
+  copySummary(e,rich){const d=this.summary(),box=e.currentTarget.closest('[data-summary]').querySelector('textarea');let done=false;const on=ev=>{ev.preventDefault();ev.clipboardData.setData('text/plain',d.text);if(rich)ev.clipboardData.setData('text/html',d.html);done=true};const ok=()=>this.say(rich?'Copied · paste into a Google Doc':'Summary copied');document.addEventListener('copy',on);try{box.focus({preventScroll:true});box.select();document.execCommand('copy')}catch(x){}document.removeEventListener('copy',on);if(box.setSelectionRange)box.setSelectionRange(0,0);box.blur();if(done)return ok();const fail=()=>this.say('Copy is blocked here · press and hold the text to copy');if(!rich&&navigator.clipboard)navigator.clipboard.writeText(d.text).then(ok,fail);else fail()}
+  summaryPanel(){const d=this.summary(),big={minHeight:52,flex:'none',fontSize:15};return h('div',{key:'summary','data-summary':'1',style:{display:'flex',flexDirection:'column',gap:12}},h('div',{style:{fontFamily:'var(--font-heading)',fontSize:23}},'Share trip summary'),h('div',{style:{fontSize:13,color:'var(--color-neutral-700)'}},'Day-by-day plan with Google Maps links and routes. Names, rooms, bookings and costs are left out.'),h('textarea',{readOnly:true,value:d.text,'aria-label':'Trip summary text',style:{height:220,borderRadius:24,border:'1px solid var(--color-divider)',background:'var(--color-surface)',padding:14,font:'inherit',fontSize:13,color:'var(--color-text)',resize:'none'}}),this.btn('Copy as text',true,e=>this.copySummary(e,false),big),h('div',{style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:14}},'Google Docs'),h('div',{style:{fontSize:13,color:'var(--color-neutral-700)'}},'1. Copy for Google Docs   2. Open a new doc   3. Paste'),this.btn('Copy for Google Docs',true,e=>this.copySummary(e,true),big),this.lnk('Open a new Google Doc','https://docs.new')))}
+
+  renderVals(){
+    const s=this.state,ic=this.icons(),me=this.P(s.me),meAv=this.av(me),sheet=s.sheet||{},f=s.f,set=o=>this.setState(o),info=s.info;
+    const on={};['name','amt','place','qty','role','th','phone','pin','notes','ci','cinote','newName'].forEach(k=>on[k]=e=>this.setF(k,e.target.value));
+    const {N,pairs}=this.balances(),tdays=this.tripDays(),now=today(),toGo=diff(pD(info.start),now),over=diff(now,pD(info.end))>0;
+    const range=shortD(info.start)+' – '+(pD(info.start).getMonth()==pD(info.end).getMonth()?pD(info.end).getDate():shortD(info.end));
+    const travelers=s.people.length+(s.people.length==1?' traveler':' travelers');
+    // plan
+    const day=tdays.includes(s.day)?s.day:tdays[0];
+    const L=s.acts.filter(a=>a.d==day).sort((a,b)=>a.s.localeCompare(b.s)),seen={},dayItems=[];
+    L.forEach(a=>{if(!a.g)return dayItems.push(this.actRow(a));if(seen[a.g])return;seen[a.g]=1;const opts=L.filter(x=>x.g==a.g),mx=Math.max(...opts.map(o=>o.votes.length));
+      dayItems.push({single:false,vote:true,time:a.s,opts:opts.map(o=>{const lead=mx>0&&o.votes.length==mx,mine=o.votes.includes(s.me),c=CAT[o.cat]||CAT.Sightseeing;return{name:o.n,time:this.tr(o),icon:this.icon(this.catIcon(o.cat)),icBg:c[0],icFg:c[1],lead,border:lead?'var(--color-accent-2)':'transparent',voteLabel:(mine?'Voted · ':'Vote · ')+o.votes.length,vbg:mine?'var(--color-accent-2-700)':'var(--color-accent-2-200)',vfg:mine?'var(--color-neutral-100)':'var(--color-accent-2-900)',vote:()=>this.vote(o.id),open:()=>set({sheet:{t:'act',id:o.id}})}})})});
+    const days=tdays.map(d=>{const sel=d==day,n=s.acts.filter(a=>a.d==d).length,x=pD(d);return{dow:DOW[x.getDay()],num:x.getDate(),count:n+(n==1?' plan':' plans'),bg:sel?'var(--color-text)':'var(--color-surface)',fg:sel?'var(--color-bg)':'var(--color-text)',pick:()=>set({day:d})}});
+    const seg=(cur,list,key)=>list.map(([v,l])=>({label:l,bg:cur==v?'var(--color-text)':'transparent',fg:cur==v?'var(--color-bg)':'var(--color-neutral-800)',pick:()=>set({[key]:v})}));
+    // calendar
+    const st=pD(info.start),m=s.calMonth==null?st.getFullYear()*12+st.getMonth():s.calMonth,y=Math.floor(m/12),mo=m%12,first=new Date(y,mo,1).getDay(),dim=new Date(y,mo+1,0).getDate(),calCells=[];
+    const calSel=s.calSel||info.start,selInMonth=calSel.startsWith(y+'-'+pad(mo+1));
+    for(let i=0;i<first;i++)calCells.push({num:'',dots:'',vis:'hidden',bg:'transparent',fg:'inherit',border:'transparent',dotFg:'transparent',pick:()=>{}});
+    for(let d=1;d<=dim;d++){const k=y+'-'+pad(mo+1)+'-'+pad(d),trip=k>=info.start&&k<=info.end,sel=k==calSel,td=k==iso(now),n=s.acts.filter(a=>a.d==k).length;
+      calCells.push({num:d,dots:n?'•'.repeat(Math.min(n,3)):'',vis:'visible',bg:sel?'var(--color-text)':trip?'var(--color-accent-2-300)':'transparent',fg:sel?'var(--color-bg)':'var(--color-text)',border:td?'var(--color-accent)':'transparent',dotFg:sel?'var(--color-bg)':'var(--color-accent-700)',pick:()=>set({calSel:k})})}
+    const calActs=selInMonth?s.acts.filter(a=>a.d==calSel).sort((a,b)=>a.s.localeCompare(b.s)).map(a=>this.actRow(a)):[];
+    const calSelLabel=selInMonth?DOWL[pD(calSel).getDay()]+', '+shortD(calSel)+' · '+calActs.length+' planned':'Pick a day';
+    const wishRows=s.wish.map(w=>{const c=CAT[w.cat]||CAT.Sightseeing;return{name:w.n,sub:[durL(w.dur||90),(w.pl||'').startsWith('http')?'Map link':this.generic(w)?'':w.pl].filter(Boolean).join(' · '),by:w.by,icon:this.icon(this.catIcon(w.cat)),icBg:c[0],icFg:c[1],sched:()=>this.sheet({t:'sched',id:w.id},{day:w.keep&&tdays.includes(w.keep.d)?w.keep.d:day,time:''})}});
+    // check-in
+    const ciActs=s.acts.filter(a=>a.ci).sort((a,b)=>a.d.localeCompare(b.d)||a.s.localeCompare(b.s)),doneN=ciActs.filter(a=>s.ciDone[a.id]).length;
+    const ciRows=ciActs.map(a=>{const done=!!s.ciDone[a.id],n=diff(pD(a.d),now),soon=n<=10;return{name:a.n,when:a.ci+' · '+dayL(a.d)+', '+a.s,note:done?'Done by '+s.ciDone[a.id]:a.cinote,done,check:done?ic.Check:null,boxBg:done?'var(--color-accent-2-700)':'transparent',boxBorder:done?'var(--color-accent-2-700)':'var(--color-neutral-500)',dec:done?'line-through':'none',op:done?.6:1,tag:done?'Done':n>1?'In '+n+' days':n==1?'Tomorrow':n==0?'Today':'Past',tagBg:done?'var(--color-accent-2-200)':soon?'var(--color-accent-200)':'var(--color-neutral-200)',tagFg:done?'var(--color-accent-2-900)':soon?'var(--color-accent-900)':'var(--color-neutral-800)',
+      toggle:()=>this.write([done?del('ci',a.id):put('ci',a.id,{by:me.name})])}});
+    const buy=s.items.filter(i=>!i.by).sort((a,b)=>!!a.got-!!b.got),bring=s.items.filter(i=>i.by);
+    const rmItem=i=>()=>{if(window.confirm('Delete “'+i.n+'”?'))this.write([del('item',i.id)],'Deleted')};
+    const buyRows=buy.map(i=>({name:i.n+(i.q?' × '+i.q:''),sub:i.got?'Bought by '+i.gotBy:'added by '+i.add,check:i.got?ic.Check:null,boxBg:i.got?'var(--color-accent-2-700)':'transparent',boxBorder:i.got?'var(--color-accent-2-700)':'var(--color-neutral-500)',dec:i.got?'line-through':'none',op:i.got?.6:1,canBring:!i.got,remove:rmItem(i),
+      toggle:()=>this.write([patch('item',i.id,{got:!i.got,gotBy:me.name})]),bring:()=>this.write([patch('item',i.id,{by:s.me})],'Moved to Being brought')}));
+    const bringRows=bring.map(i=>({...this.av(this.P(i.by)),name:i.n+(i.q?' × '+i.q:''),sub:this.P(i.by).name+(i.by==s.me?' (you)':'')+' will bring it',mine:i.by==s.me,remove:rmItem(i),undo:()=>this.write([patch('item',i.id,{by:''})])}));
+    // money
+    const total=s.exps.reduce((t,x)=>t+x.amt,0),cats={};s.exps.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.amt);
+    const catBars=Object.keys(XCAT).filter(k=>cats[k]).map(k=>({name:k,amt:fm(cats[k]),w:(cats[k]/total*100).toFixed(1)+'%',color:XCAT[k]}));
+    const mine=pairs.filter(p=>p.from==s.me),owed=pairs.filter(p=>p.to==s.me),oweT=mine.reduce((t,p)=>t+p.amt,0),owedT=owed.reduce((t,p)=>t+p.amt,0);
+    const bal=oweT>0?{label:'You owe',amt:fm(oweT),bg:'var(--color-accent-100)',fg:'var(--color-accent-800)'}:owedT>0?{label:'You’re owed',amt:fm(owedT),bg:'var(--color-accent-2-100)',fg:'var(--color-accent-2-800)'}:{label:'Your balance',amt:'All square',bg:'var(--color-accent-2-100)',fg:'var(--color-accent-2-800)'};
+    const openPay=id=>this.sheet({t:'payview',id});
+    const waiting=(a,b)=>s.pays.find(p=>p.status=='wait'&&p.from==a&&p.to==b);
+    const myDebts=mine.map(p=>{const w=waiting(s.me,p.to);return{...this.av(this.P(p.to)),amt:fm(p.amt),btn:w?'Waiting':'Pay',pay:()=>w?openPay(w.id):this.sheet({t:'pay',to:p.to,amt:p.amt})}});
+    const myCredits=owed.map(p=>({...this.av(this.P(p.from)),amt:fm(p.amt),got:()=>{if(window.confirm('Mark '+fm(p.amt)+' from '+this.P(p.from).name+' as received?'))this.write([put('pay',uid('p'),{from:p.from,to:s.me,amt:p.amt,status:'ok',slip:false,date:iso(now)})],'Marked as received')}}));
+    const toConfirm=s.pays.filter(p=>p.status=='wait'&&p.to==s.me).map(p=>({label:this.P(p.from).name+' says they paid you',sub:p.slip?'Slip attached · tap to check':'No slip · tap to check',amt:fm(p.amt),open:()=>openPay(p.id)}));
+    const shown=s.allPairs?pairs:pairs.slice(0,5);
+    const pairRows=shown.map(p=>{const a=this.av(this.P(p.from)),b=this.av(this.P(p.to)),mineP=p.from==s.me||p.to==s.me;return{fIni:a.ini,fAvBg:a.avBg,fAvFg:a.avFg,tIni:b.ini,tAvBg:b.avBg,tAvFg:b.avFg,label:(p.from==s.me?'You':a.name)+' → '+(p.to==s.me?'you':b.name),amt:fm(p.amt),weight:mineP?800:500}});
+    const expRows=[...s.exps].reverse().map(x=>{const c=x.cat=='Accommodation'?CAT.Hotel:x.cat=='Food'?CAT.Dining:x.cat=='Transport'?CAT.Transit:CAT.Café,inS=x.split.includes(s.me);return{name:x.t,sub:'Paid by '+(x.by==s.me?'you':this.P(x.by).name)+' · split '+x.split.length+' ways'+(x.settled?' · Settled':''),amt:fm(x.amt),share:inS?'your share '+fm(share(x,s.me)):'not in split',icon:this.icon(XIC[x.cat]||'ShoppingCart'),icBg:c[0],icFg:c[1],
+      open:()=>this.sheet({t:'addExp',id:x.id},{name:x.t,amt:String(x.amt),by:x.by,split:x.split,cat:x.cat})}});
+    const payRows=[...s.pays].reverse().map(p=>({label:this.P(p.from).name+' paid '+this.P(p.to).name,sub:(p.status=='ok'?'Confirmed':'Waiting for confirmation')+(p.slip?' · slip':'')+' · '+shortD(p.date),amt:fm(p.amt),icon:p.status=='ok'?ic.CircleCheck:ic.Clock,open:()=>openPay(p.id)}));
+    // pay sheet
+    let sp={};if(sheet.t=='pay'){const to=this.P(sheet.to),ex=s.exps.filter(x=>!x.settled&&x.by==sheet.to&&x.split.includes(s.me)),its=ex.map(x=>({t:x.t,v:fm(share(x,s.me))})),sum=ex.reduce((t,x)=>t+share(x,s.me),0),d=sheet.amt-sum;
+      if(Math.abs(d)>.01)its.push({t:d>0?'Netted from other balances':'Already offset',v:(d<0?'− ':'')+fm(Math.abs(d))});
+      let qr='';try{if(window.qrcode&&okPhone(to.phone)){const z=qrcode(0,'M');z.addData(ppay(to.phone,sheet.amt));z.make();qr=z.createDataURL(6,12)}}catch(e){}
+      sp={...this.av(to),th:to.th,phone:okPhone(to.phone)?fmtPhone(to.phone):'not added',amt:fm(sheet.amt),items:its,hasQr:!!qr,noQr:!qr,qrImg:qr?React.createElement('img',{src:qr,alt:'PromptPay QR',style:{width:220,height:220,imageRendering:'pixelated',display:'block'}}):null,saveQr:()=>this.saveQr(qr),
+        hasOwnQr:!!to.qr,showOwnQr:()=>this.showImage('qr:'+to.id),slipSrc:f.slip,hasSlip:!!f.slip,slipLabel:f.slip?'Change slip picture':'Attach transfer slip'}}
+    let pv={};if(sheet.t=='payview'){const p=s.pays.find(x=>x.id==sheet.id);if(p){const wait=p.status=='wait';
+      pv={title:this.P(p.from).name+' → '+this.P(p.to).name,amt:fm(p.amt),sub:(wait?'Waiting for '+this.P(p.to).name+' to confirm':'Confirmed')+' · '+shortD(p.date),hasSlip:p.slip,noSlip:!p.slip,showSlip:()=>this.showImage('slip:'+p.id),canConfirm:wait&&p.to==s.me,canCancel:p.from==s.me&&wait||p.to==s.me,cancelLabel:p.to==s.me?(wait?'Not received — remove':'Remove this payment'):'Cancel my payment',
+        confirm:()=>this.save([patch('pay',p.id,{status:'ok'})],'Payment confirmed'),
+        cancel:()=>{if(window.confirm('Remove this payment? The balance goes back.'))this.save([del('pay',p.id),del('image','slip:'+p.id)],'Payment removed')}}}}
+    // act sheet
+    let sa={};if(sheet.t=='act'){const a=s.acts.find(x=>x.id==sheet.id);if(a){const c=CAT[a.cat]||CAT.Sightseeing,inn=a.who.includes(s.me),link=/^https:\/\//.test(a.pl||'');
+      sa={name:a.n,when:DOWL[pD(a.d).getDay()]+', '+shortD(a.d)+' · '+this.tr(a),place:link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet'),notes:a.notes||'',hasNotes:!!a.notes,icon:this.icon(this.catIcon(a.cat)),icBg:c[0],icFg:c[1],
+        maps:()=>this.openUrl(this.mapUrl(a)),bed:this.bedBox(a),photos:this.photoBox(a),people:this.peopleBox(a),move:this.moveBox(a),pin:this.pinCard(a,'act'),arrive:this.arriveCard(a.id,a.n,a.who.length),
+        statuses:[['up','Upcoming'],['now','Happening'],['done','Done']].map(([v,l])=>({label:l,bg:a.st==v?'var(--color-text)':'transparent',fg:a.st==v?'var(--color-bg)':'var(--color-neutral-800)',pick:()=>this.write([patch('act',a.id,{st:v})])})),
+        hasRooms:!!a.rooms,rooms:(a.rooms||[]).map(r=>{const inR=r.who.includes(s.me),full=r.who.length>=r.cap&&!inR;return{no:this.roomName(r),cnt:r.who.length+'/'+r.cap+' beds',names:r.who.length?r.who.map(p=>p==s.me?'You':this.P(p).name).join(', '):'Empty',label:inR?'Leave':full?'Full':'Stay here',bg:inR?'transparent':full?'var(--color-neutral-200)':'var(--color-accent-2-700)',fg:inR?'var(--color-text)':full?'var(--color-neutral-700)':'var(--color-neutral-100)',op:full?.6:1,
+          act:()=>{if(full)return;const k=a.id+':'+s.me;this.write([inR?del('room',k):put('room',k,{room:r.no}),...(!inR&&!inn?[a.g?put('vote',a.g+':'+s.me,{act:a.id}):put('rsvp',k,{in:true})]:[])],inR?'':'You’re in '+r.no)}}}),
+        going:a.who.map(p=>{const x=this.av(this.P(p));return{...x,name:p==s.me?'You':x.name}}),goingLabel:a.g?'Voted for this ('+a.who.length+')':'Who’s going ('+a.who.length+')',
+        joinLabel:a.g?(inn?'Remove my vote':'Vote for this'):(inn?'I’ll skip this one':'Count me in'),joinBg:inn?'transparent':'var(--color-accent)',joinFg:inn?'var(--color-text)':'var(--color-bg)',joinBorder:inn?'var(--color-divider)':'var(--color-accent)',
+        join:()=>{if(a.rooms&&!inn)this.say('Now pick your room');return this.setGoing(a,[s.me],!inn,a.rooms&&!inn?'Now pick your room':'')},
+        edit:()=>this.openAct(a),
+        remove:()=>{if(window.confirm('Delete “'+a.n+'” for everyone?'))this.save([...this.leaveOps(a),del('act',a.id),del('ci',a.id)],'Activity deleted')}}}}
+    const w0=sheet.t=='sched'?s.wish.find(x=>x.id==sheet.id):null;
+    const ss=w0?{name:'“'+w0.n+'”',sub:[durL(w0.dur||90),(w0.pl||'').startsWith('http')?'Map link':w0.pl].filter(Boolean).join(' · '),endNote:f.time&&w0.cat!='Hotel'?'Ends around '+addMin(f.time,w0.dur||90):'',maps:this.lnk('Google Maps',this.mapUrl(w0)),photos:this.photoBox(w0),pin:this.pinCard(w0,'wish'),remove:()=>{if(window.confirm('Delete this idea?'))this.save([del('wish',w0.id)],'Idea deleted')}}:{};
+    const dayChips=this.chips('day',tdays.map(d=>({v:d,label:DOW[pD(d).getDay()]+' '+pD(d).getDate()})),f.day);
+    const catChips=this.chips('cat',this.cats().map(k=>({v:k,label:k,icon:this.icon(this.catIcon(k))})),f.cat);
+    const joinChips=this.chips('join',[{v:'all',label:'Everyone, opt out'},{v:'optin',label:'Sign up to join'}],f.join);
+    const editing=sheet.t=='addAct'&&sheet.id,inForm=sheet.t=='addAct'||sheet.t=='sched';
+    const expCatChips=this.chips('cat',Object.keys(XCAT).map(k=>({v:k,label:k})),f.cat);
+    const payerChips=this.chips('by',s.people.map(p=>({v:p.id,label:p.id==s.me?'Me':p.name})),f.by);
+    const splitChips=this.chips('split',s.people.map(p=>({v:p.id,label:p.id==s.me?'Me':p.name})),f.split,true);
+    const bringChips=this.chips('bring',[{v:'buy',label:'Need to buy'},{v:'me',label:'I’ll bring it'}],f.bring);
+    let sm={};if(sheet.t=='member'){const p=this.P(sheet.id),n=N[p.id]||0,used=s.exps.some(x=>x.by==p.id||x.split.includes(p.id))||s.pays.some(x=>x.from==p.id||x.to==p.id);
+      sm={...this.av(p),th:p.th||'—',role:p.role||'Traveler',phone:p.phone?fmtPhone(p.phone):'Not added',bal:Math.abs(n)<.01?'All square':(n<0?'Owes ':'Is owed ')+fm(Math.abs(n)),balFg:n<-.01?'var(--color-accent-700)':'var(--color-accent-2-700)',canRemove:!used&&p.id!=s.me,hasQr:!!p.qr,showQr:()=>this.showImage('qr:'+p.id),
+        remove:()=>{if(window.confirm('Remove '+p.name+' from the trip?'))this.save([del('member',p.id),del('image','qr:'+p.id)],p.name+' removed')}}}
+    const visited=s.visitedBy[s.me]||[],selId=s.selC,sel=selId&&window.TT_MAP?window.TT_MAP.c.find(c=>String(c[0])==selId):null;
+    const selC=sel?{name:sel[1],info:selId==info.country?info.name:visited.includes(selId)?'Marked as visited':'Not visited yet',canMark:selId!=info.country,btn:visited.includes(selId)?'Remove':'I’ve been here',toggle:()=>this.write([visited.includes(selId)?del('visited',s.me+':'+selId):put('visited',s.me+':'+selId,{})])}:{};
+    const tabs=[['plan','Plan','Map'],['checkin','Check-in','Ticket'],['money','Money','Wallet'],['group','Group','Users']].map(([v,l,i])=>({label:l,icon:ic[i],bg:s.tab==v?'var(--color-accent)':'transparent',fg:s.tab==v?'var(--color-bg)':'var(--color-neutral-300)',pick:()=>set({tab:v})}));
+    const pickList=s.people.map(p=>{const x=this.av(p),o=s.pick==p.id;return{...x,bg:o?'var(--color-accent-100)':'var(--color-surface)',border:o?'var(--color-accent)':'transparent',pick:()=>set({pick:p.id})}});
+    const goProfile=p=>{store.set('auth',{pin:this.pin,me:p.id});this.setState({me:p.id,screen:'profile',f:{th:p.th||'',phone:p.phone||'',qrImg:''}})};
+    const profileOps=()=>{if(f.phone&&!okPhone(f.phone)){this.say('PromptPay phone must be 10 digits');return null}
+      const ops=[patch('member',s.me,{th:(f.th||'').trim().slice(0,80),phone:String(f.phone||'').replace(/\D/g,''),...(f.qrImg?{qr:true}:{})})];if(f.qrImg)ops.push(put('image','qr:'+s.me,{image:f.qrImg}));return ops};
+    const addPerson=(n,th,role)=>{n=n.trim().slice(0,30);if(!n){this.say('Enter a nickname');return null}if(s.people.some(p=>p.name.toLowerCase()==n.toLowerCase())){this.say('That name is already on the trip');return null}return{id:uid('m'),name:n,th:(th||'').trim(),phone:'',role:(role||'').trim()}};
+    const link=location.origin+location.pathname;
+    return {
+      ic,meAv,meName:me.name,f,on,stack:s.people.slice(0,4).map(p=>this.av(p)),
+      tripName:info.name,range,travelers,headerSub:range+' · '+travelers+' · THB',
+      countNum:over?'✓':toGo>0?toGo:diff(now,pD(info.start))+1,countLabel:over?'trip complete':toGo>1?'days to go':toGo==1?'day to go':'day of the trip',
+      busy:s.busy,joinLabel:s.busy?'Checking…':'Join the trip',offline:s.offline,
+      meDetail:(me.th||'No full name')+' · '+(me.qr?'QR added':me.phone?'PromptPay number added':'No PromptPay yet'),
+      isWelcome:s.screen=='welcome',isPick:s.screen=='pick',isProfile:s.screen=='profile',isHome:s.screen=='home',isTrip:s.screen=='trip',
+      join:()=>this.join(),
+      leave:()=>{if(window.confirm('Sign out of this trip on this phone?')){if(s.share)this.setShare(false);this.pin='';this.pending=[];store.set('auth',null);store.set('cache',null);set({screen:'welcome',sheet:null,f:{}})}},
+      pickList,noPeople:!s.people.length,pickCta:s.pick?'Continue as '+this.P(s.pick).name:'Tap your name',pickOpacity:s.pick?1:.45,
+      pickContinue:()=>{if(!s.pick)return this.say('Tap your name or add it first');goProfile(this.P(s.pick))},
+      addMe:async()=>{const p=addPerson(f.newName||'');if(!p||s.busy)return;set({busy:true});const{id,...data}=p,ok=await this.write([put('member',id,data)]);set({busy:false});if(ok)goProfile(this.P(id))},
+      goPickBack:()=>set({screen:'pick'}),
+      qrLabel:f.qrImg?'New QR picture ready':me.qr?'Payment QR added — tap to change':'Add your payment QR picture',pickQr:e=>this.fileTo(e,'qrImg',900),
+      finishOnboarding:async()=>{const ops=profileOps();if(!ops||s.busy)return;set({busy:true});const ok=await this.write(ops,'Welcome aboard, '+me.name+'!');set({busy:false,...(ok?{screen:'home'}:{})})},
+      mapEl:this.mapEl(visited),visitedCount:visited.length,hasSelC:!!sel,selC,
+      openTrip:()=>set({screen:'trip',tab:'plan'}),goHome:()=>set({screen:'home'}),
+      openProfile:()=>this.sheet({t:'profile'},{th:me.th,phone:me.phone,qrImg:''}),
+      saveProfile:()=>{const ops=profileOps();if(ops)this.save(ops,'Profile saved')},
+      switchTraveler:()=>{if(s.share)this.setShare(false);set({sheet:null,screen:'pick',pick:s.me})},
+      openShare:()=>this.sheet({t:'share'}),link,copyLink:()=>this.copy(link,'Link copied — send the PIN separately'),
+      isPlan:s.tab=='plan',isCheckin:s.tab=='checkin',isMoney:s.tab=='money',isGroup:s.tab=='group',
+      planSegs:seg(s.planView,[['timeline','Timeline'],['map','Map'],['calendar','Calendar'],['ideas','Ideas · '+s.wish.length]],'planView'),isMap:s.planView=='map',showDays:s.planView=='timeline'||s.planView=='map',mapBox:s.tab=='plan'&&s.planView=='map'?this.mapView(day):null,nowBtn:this.nowBtn(),bedBanner:this.bedBanner(),
+      timeForm:inForm?this.timeForm():null,clashBox:inForm?this.clashBox():null,typeBox:sheet.t=='addAct'||sheet.t=='addIdea'?this.typeBox():null,notStay:f.cat!='Hotel',
+      extra:sheet.t=='now'?this.nowView(day):sheet.t=='summary'?this.summaryPanel():null,openSummary:()=>this.sheet({t:'summary'}),pushBanner:this.pushEl(),
+      arriveTrip:s.tab=='group'?this.arriveCard('trip',info.city,s.people.length):null,shareCard:s.tab=='group'?this.shareCard():null,
+      isTimeline:s.planView=='timeline',isCalendar:s.planView=='calendar',isIdeas:s.planView=='ideas',
+      days,dayItems,dayEmpty:!dayItems.length,dayTitle:DOWL[pD(day).getDay()]+', '+shortD(day),
+      openRoute:()=>{const pts=L.filter(a=>a.cat!='Transit').map(a=>a.geo?a.geo.join(','):this.mapQ(a)).filter((q,i,l)=>q!=l[i-1]);if(pts.length<2)return this.say('Add at least 2 places on this day');this.openUrl('https://www.google.com/maps/dir/?api=1&origin='+pts[0]+'&destination='+pts[pts.length-1]+(pts.length>2?'&waypoints='+pts.slice(1,-1).slice(0,9).join('%7C'):''))},
+      calCells,calActs,calSelLabel,calEmpty:selInMonth&&!calActs.length,calLabel:new Date(y,mo,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}),
+      calPrev:()=>set({calMonth:m-1}),calNext:()=>set({calMonth:m+1}),
+      wishRows,wishEmpty:!s.wish.length,ss,
+      confirmSched:()=>this.submit(false),
+      ciSegs:seg(s.ciView,[['ci','Check-in'],['pack','Packing · '+buy.filter(i=>!i.got).length]],'ciView'),isCiList:s.ciView=='ci',isPack:s.ciView=='pack',
+      ciHeadline:!ciActs.length?'Nothing to check in yet':(ciActs.length-doneN)?(ciActs.length-doneN)+' of '+ciActs.length+' still to do':'All set for the trip',ciPct:(ciActs.length?doneN/ciActs.length*100:0)+'%',ciRows,ciEmpty:!ciActs.length,
+      buyLeft:buy.filter(i=>!i.got).length,bringCount:bring.length,buyRows,bringRows,
+      totalSpend:fm(total),catBars,bal,myDebts,myCredits,toConfirm,hasToConfirm:!!toConfirm.length,pairRows,pairsCount:pairs.length+(pairs.length==1?' transfer':' transfers'),pairsToggle:pairs.length<=5?'':s.allPairs?'Show less':'Show all '+pairs.length,togglePairs:()=>set({allPairs:!s.allPairs}),
+      expRows,expEmpty:!s.exps.length,hasPays:s.pays.length>0,payRows,
+      memberCount:s.people.length,memberRows:s.people.filter(p=>p.id!=s.me).map(p=>({...this.av(p),th:p.th||'No details yet',role:p.role,hasRole:!!p.role,qrFg:p.qr||p.phone?'var(--color-accent-2-700)':'var(--color-neutral-400)',open:()=>this.sheet({t:'member',id:p.id})})),
+      sm,
+      fabAction:()=>{if(s.tab=='plan'){if(s.planView=='ideas')return this.sheet({t:'addIdea'},{cat:'Sightseeing',qty:'90'});return this.openAct(null,s.planView=='calendar'&&tdays.includes(calSel)?calSel:day)}
+        if(s.tab=='money')return this.sheet({t:'addExp'},{by:s.me,split:s.people.map(p=>p.id),cat:'Food'});if(s.tab=='checkin'){if(s.ciView=='ci'){this.openAct(null,day);return this.say('Fill in “Booking / check-in” to list it here')}return this.sheet({t:'addItem'},{bring:'buy'})}this.sheet({t:'addMem'})},
+      tabs,hasToast:!!s.toast,toast:s.toast,
+      hasSheet:!!s.sheet,closeSheet:()=>set({sheet:null,img:null,clash:null,moving:null,stay:null}),
+      hasImg:!!s.img,imgLoading:!!(s.img&&s.img.loading),imgMissing:!!(s.img&&!s.img.loading&&!s.img.src),imgSrc:s.img?s.img.src:'',hasImgSrc:!!(s.img&&s.img.src),closeImg:()=>set({img:null}),canDelPhoto:!!(s.img&&s.img.photo),delPhoto:e=>{if(e&&e.stopPropagation)e.stopPropagation();const id=s.img&&s.img.photo;if(id&&window.confirm('Delete this photo for everyone?')){set({img:null});this.write([del('photo',id),del('image','ph:'+id)],'Photo deleted')}},
+      sh:{extra:sheet.t=='now'||sheet.t=='summary',act:sheet.t=='act',sched:sheet.t=='sched',pay:sheet.t=='pay',payview:sheet.t=='payview',addAct:sheet.t=='addAct',addIdea:sheet.t=='addIdea',addExp:sheet.t=='addExp',addItem:sheet.t=='addItem',addMem:sheet.t=='addMem',share:sheet.t=='share',profile:sheet.t=='profile',member:sheet.t=='member'},
+      sa,sp,pv,spinner:this.icon('LoaderCircle',true),
+      pickSlip:e=>this.fileTo(e,'slip',1400),
+      sendPay:()=>{const sh=sheet;if(waiting(s.me,sh.to))return this.say('You already sent a payment. Wait for confirmation.');if(!f.slip)return this.say('Attach the slip, or use “Send without slip”');const id=uid('p');
+        this.save([put('image','slip:'+id,{image:f.slip}),put('pay',id,{from:s.me,to:sh.to,amt:sh.amt,status:'wait',slip:true,date:iso(now)})],'Sent — waiting for '+this.P(sh.to).name+' to confirm')},
+      sendNoSlip:()=>{const sh=sheet;if(waiting(s.me,sh.to))return this.say('You already sent a payment. Wait for confirmation.');if(!window.confirm('Tell '+this.P(sh.to).name+' you paid '+fm(sh.amt)+' without a slip?'))return;
+        this.save([put('pay',uid('p'),{from:s.me,to:sh.to,amt:sh.amt,status:'wait',slip:false,date:iso(now)})],'Sent — waiting for confirmation')},
+      dayChips,catChips,joinChips,expCatChips,payerChips,splitChips,bringChips,
+      actTitle:editing?'Edit activity':'New activity',actCta:editing?'Save changes':'Add to the plan',isNewAct:!editing,
+      splitUneven:!!(sheet.t=='addExp'&&sheet.id&&(s.exps.find(x=>x.id==sheet.id)||{}).shares),splitLabel:'Split with '+(f.split||[]).length+((f.split||[]).length&&+f.amt?' · '+fm(+f.amt/(f.split||[]).length)+' each':''),
+      splitAllLabel:(f.split||[]).length==s.people.length?'Clear':'Everyone',splitAll:()=>this.setF('split',(f.split||[]).length==s.people.length?[]:s.people.map(p=>p.id)),
+      saveAct:()=>this.submit(false),
+      saveActToIdeas:()=>{const a=this.actForm();if(!a)return this.say('Name the place or activity');this.save([put('wish',uid('w'),{n:a.n,cat:a.cat,pl:a.pl,url:a.url,dur:Math.min(Math.max(+f.qty||90,15),1440),by:me.name})],'Saved to Ideas',{tab:'plan',planView:'ideas'})},
+      expTitle:sheet.t=='addExp'&&sheet.id?'Edit expense':'New expense',canDelExp:!!(sheet.t=='addExp'&&sheet.id),
+      delExp:()=>{if(window.confirm('Delete this expense? Balances will change for everyone.'))this.save([del('exp',sheet.id)],'Expense deleted')},
+      saveExp:()=>{const amt=Math.round(parseFloat(String(f.amt).replace(/,/g,''))*100)/100;if(!f.name.trim()||!(amt>0)||amt>1e7)return this.say('Add a title and amount');const split=(f.split||[]).filter(id=>s.people.some(p=>p.id==id));if(!split.length)return this.say('Pick who shares it');
+        const old=sheet.id&&s.exps.find(x=>x.id==sheet.id),keep={};if(old&&old.settled)keep.settled=true;
+        if(old&&old.shares){if(Math.abs(old.amt-amt)<.005&&old.split.length==split.length&&split.every(p=>old.split.includes(p)))keep.shares=old.shares;else if(!window.confirm('This expense has a different amount per person. Saving will split it equally. Continue?'))return}
+        this.save([put('exp',sheet.id||uid('e'),{t:f.name.trim().slice(0,120),amt,by:f.by,split,cat:f.cat,...keep})],'Saved · balances updated')},
+      saveItem:()=>{if(!f.name.trim())return this.say('Name the item');this.save([put('item',uid('i'),{n:f.name.trim().slice(0,120),q:f.qty.trim().slice(0,20),by:f.bring=='me'?s.me:'',got:false,add:me.name})],'Added to the checklist')},
+      saveMem:()=>{const p=addPerson(f.name,f.th,f.role);if(!p)return;const{id,...data}=p;this.save([put('member',id,data)],p.name+' added to the trip')}
+    };
+  }
+}
+</script>
+
+
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
