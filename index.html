@@ -1144,6 +1144,7 @@ class Component extends DCLogic {
     return h('div',{key:'name',style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',gap:8}},h('input',{value:f.name||'',placeholder:ph,'aria-label':ph,onChange:e=>this.setF('name',e.target.value),style:{...box,flex:1}}),
         h('button',{type:'button','aria-label':'Google Maps link','aria-expanded':!!L.open,'aria-pressed':has,onClick:()=>this.setState({link:{...L,open:!L.open}}),style:{flex:'none',width:52,height:52,display:'flex',alignItems:'center',justifyContent:'center',borderRadius:999,fontSize:20,cursor:'pointer',border:'1px solid '+(has?'var(--color-text)':'var(--color-divider)'),background:has?'var(--color-text)':'var(--color-surface)',color:has?'var(--color-bg)':'var(--color-text)'}},this.icon('MapPin'))),
       L.open?h('div',{style:{display:'flex',gap:8,alignItems:'center'}},h('input',{value:f.place||'',type:'url',inputMode:'url',autoCapitalize:'off',autoCorrect:'off','aria-label':'Paste Google Maps link',placeholder:'Paste Google Maps link',onChange:e=>this.setLink(e.target.value),style:{...box,flex:1,height:44}}),f.place?this.btn('Clear',false,()=>this.setLink('')):null):null,
+      L.open?this.findBtns(f.name,this.formCat(),t=>this.setLink(t)):null,
       L.open&&L.note?h('div',{role:'status',style:{fontSize:12,color:soft}},L.note):null)}
   setLink(v){clearTimeout(this._lt);const url=linkIn(v),say=(note,extra)=>this.setState(x=>({link:{...(x.link||{}),note,...(extra||{})}}));this.setF('place',v);
     if(!v.trim())return say('');if(!MAPS_RE.test(url))return say('That doesn’t look like a Google Maps link');
@@ -1151,6 +1152,17 @@ class Component extends DCLogic {
       if(p.name){this.setF('name',p.name);say('Name updated from Google Maps',{found:{url,geo:p.geo}})}else say('Link added. Couldn’t read the name, so please type it.',{found:{url,geo:p.geo}})};
     if(!SHORT_RE.test(url))return done(url);
     say('Getting the name from Google Maps…');this._lt=setTimeout(()=>this.resolveLink(url).then(done).catch(()=>done(url)),500)}
+  searchUrl(n,cat){return'https://www.google.com/maps/search/?api=1&query='+this.mapQ({n,pl:'',cat})}
+  async pasteLink(apply){let t='';try{t=await navigator.clipboard.readText()}catch(e){return this.say('Couldn’t read the clipboard. Paste the link in the box.')}
+    if(!MAPS_RE.test(linkIn(t)))return this.say('Copy a Google Maps link first');return apply(t)}
+  // ปุ่มค้นหาชื่อใน Google Maps แล้ววางลิงก์ของร้านที่ถูกต้องกลับมา
+  findBtns(n,cat,apply,off){return h('div',{style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',flexWrap:'wrap',gap:8}},(n||'').trim()?this.lnk('1 · Find in Google Maps',this.searchUrl(n.trim(),cat)):null,this.btn((n||'').trim()?'2 · Paste copied link':'Paste copied link',true,()=>this.pasteLink(apply))),
+    h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'In Google Maps choose the right place, tap Share, then Copy. Come back here and paste.'))}
+  // หน้ารายละเอียด/ไอเดียที่ยังไม่มีลิงก์ : วางแล้วบันทึกลิงก์และชื่อทันที
+  findBox(it,kind){if(it.cat=='Transit'||this.linkOf(it))return null;return h('div',{key:'find'+it.id,role:'group','aria-label':'Set the exact place',style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:14}},'Set the exact place'),this.findBtns(it.n,it.cat,t=>this.applyLink(it,kind,t)))}
+  async applyLink(it,kind,text){const url=linkIn(text);this.say('Getting the name from Google Maps…');const full=SHORT_RE.test(url)?await this.resolveLink(url).catch(()=>url):url,p=parseMaps(full),s=this.state,now=s[kind=='act'?'acts':'wish'].find(x=>x.id==it.id);if(!now)return;
+    const next={...now,n:p.name||now.n,pl:'',url,...(p.geo?{geo:p.geo}:{})},from=this.placeKey(now),to=this.placeKey(next),move=from!=to&&![...s.acts,...s.wish].some(x=>x.id!=it.id&&this.placeKey(x)==from);
+    return this.write([patch(kind,it.id,{n:next.n,pl:'',url,...(p.geo?{geo:p.geo}:{})}),...(move?s.photos.filter(x=>x.k==from).map(x=>patch('photo',x.id,{k:to})):[])],p.name?'Updated: '+p.name:'Link saved. Couldn’t read the name, so it stays the same.')}
   async resolveLink(url){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
     try{const k=CFG.supabaseKey,hd={'Content-Type':'application/json',apikey:k};if(k.startsWith('eyJ'))hd.Authorization='Bearer '+k;
       const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/functions/v1/maps-link',{method:'POST',headers:hd,signal:ctl.signal,body:JSON.stringify({code:CFG.tripCode,pin:this.pin,url})}),j=await r.json();
@@ -1484,7 +1496,7 @@ class Component extends DCLogic {
         cancel:()=>{if(window.confirm('Remove this payment? The balance goes back.'))this.save([del('pay',p.id),del('image','slip:'+p.id)],'Payment removed')}}}}
     // act sheet
     let sa={};if(sheet.t=='act'){const a=s.acts.find(x=>x.id==sheet.id);if(a){const c=CAT[a.cat]||CAT.Sightseeing,inn=a.who.includes(s.me),link=/^https:\/\//.test(a.pl||'');
-      sa={name:a.n,when:DOWL[pD(a.d).getDay()]+', '+shortD(a.d)+' · '+this.tr(a),place:link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet'),notes:this.linked([a.notes,!a.hotel&&a.cinote].filter(Boolean).join(' · ')),extra:this.extraBox(a),hasNotes:!!(a.notes||(!a.hotel&&a.cinote)),icon:this.icon(this.actIcon(a)),icBg:c[0],icFg:c[1],
+      sa={name:a.n,when:DOWL[pD(a.d).getDay()]+', '+shortD(a.d)+' · '+this.tr(a),place:link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet'),notes:this.linked([a.notes,!a.hotel&&a.cinote].filter(Boolean).join(' · ')),extra:h(React.Fragment,null,this.findBox(a,'act'),this.extraBox(a)),hasNotes:!!(a.notes||(!a.hotel&&a.cinote)),icon:this.icon(this.actIcon(a)),icBg:c[0],icFg:c[1],
         maps:()=>this.openUrl(this.mapUrl(a)),bed:this.bedBox(a),photos:this.photoBox(a),people:this.peopleBox(a),move:this.moveBox(a),pin:this.pinCard(a,'act'),arrive:this.arriveCard(a.id,a.n,a.who.length),
         statuses:[['up','Upcoming'],['now','Happening'],['done','Done']].map(([v,l])=>({label:l,bg:a.st==v?'var(--color-text)':'transparent',fg:a.st==v?'var(--color-bg)':'var(--color-neutral-800)',pick:()=>this.write([patch('act',a.id,{st:v})])})),
         hasRooms:!!a.rooms,rooms:(a.rooms||[]).map(r=>{const inR=r.who.includes(s.me),full=r.who.length>=r.cap&&!inR;return{no:this.roomName(r),cnt:r.who.length+'/'+r.cap+' beds',names:r.who.length?r.who.map(p=>p==s.me?'You':this.P(p).name).join(', '):'Empty',label:inR?'Leave':full?'Full':'Stay here',bg:inR?'transparent':full?'var(--color-neutral-200)':'var(--color-accent-2-700)',fg:inR?'var(--color-text)':full?'var(--color-neutral-700)':'var(--color-neutral-100)',op:full?.6:1,
@@ -1495,7 +1507,7 @@ class Component extends DCLogic {
         edit:()=>this.openAct(a),
         remove:()=>{if(window.confirm('Delete “'+a.n+'” for everyone?'))this.save([...this.leaveOps(a),del('act',a.id),del('ci',a.id)],'Activity deleted')}}}}
     const w0=sheet.t=='sched'?s.wish.find(x=>x.id==sheet.id):null;
-    const ss=w0?{name:'“'+w0.n+'”',sub:[durL(w0.dur||90),(w0.pl||'').startsWith('http')?'Map link':w0.pl].filter(Boolean).join(' · '),endNote:f.time&&!f.end&&w0.cat!='Hotel'?'No end time picked · ends around '+addMin(f.time,w0.dur||90):'',maps:this.lnk('Google Maps',this.mapUrl(w0)),photos:this.photoBox(w0),pin:this.pinCard(w0,'wish'),remove:()=>{if(window.confirm('Delete this idea?'))this.save([del('wish',w0.id)],'Idea deleted')}}:{};
+    const ss=w0?{name:'“'+w0.n+'”',sub:[durL(w0.dur||90),(w0.pl||'').startsWith('http')?'Map link':w0.pl].filter(Boolean).join(' · '),endNote:f.time&&!f.end&&w0.cat!='Hotel'?'No end time picked · ends around '+addMin(f.time,w0.dur||90):'',maps:this.linkOf(w0)||w0.cat=='Transit'?this.lnk('Google Maps',this.mapUrl(w0)):this.findBox(w0,'wish'),photos:this.photoBox(w0),pin:this.pinCard(w0,'wish'),remove:()=>{if(window.confirm('Delete this idea?'))this.save([del('wish',w0.id)],'Idea deleted')}}:{};
     const dayChips=this.chips('day',tdays.map(d=>({v:d,label:DOW[pD(d).getDay()]+' '+pD(d).getDate()})),f.day);
     const catChips=this.chips('cat',this.cats().map(k=>({v:k,label:k,icon:this.icon(this.catIcon(k))})),f.cat);
     const joinChips=this.chips('join',[{v:'all',label:'Everyone, opt out'},{v:'optin',label:'Sign up to join'}],f.join);
