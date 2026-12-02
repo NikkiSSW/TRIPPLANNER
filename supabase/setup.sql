@@ -98,7 +98,8 @@ begin
         if v = 'del' then
           delete from tt_images where trip = p_code and id = i;
         else
-          if coalesce(d->>'image','') !~ '^data:image/(jpeg|png);base64,' or length(d->>'image') > 900000 then
+          if coalesce(d->>'image','') !~ '^data:(image/(jpeg|png)|application/pdf);base64,'
+             or length(d->>'image') > 900000 + 500000 * (d->>'image' like 'data:application/pdf%')::int then
             raise exception 'image';
           end if;
           if (select count(*) from tt_images where trip = p_code) >= 400 then raise exception 'limit'; end if;

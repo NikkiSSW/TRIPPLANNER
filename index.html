@@ -748,20 +748,19 @@ textarea.input { min-height: 90px; resize: vertical; }
 <div style="display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;gap:14px;align-items:center">
 <span style="width:56px;height:56px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:{{ sa.icBg }};color:{{ sa.icFg }}">{{ sa.icon }}</span>
-<div style="min-width:0"><div style="font-family:var(--font-heading);font-size:23px;line-height:1.15">{{ sa.name }}</div><div style="font-size:14px;color:var(--color-neutral-700)">{{ sa.when }}</div></div>
+<div style="min-width:0;flex:1"><div style="font-family:var(--font-heading);font-size:23px;line-height:1.15">{{ sa.name }}</div><div style="font-size:14px;color:var(--color-neutral-700)">{{ sa.when }}</div></div>
+<button sc-camel-on-click="{{ sa.edit }}" aria-label="Edit" title="Edit" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;align-self:flex-start;border-radius:50%;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:16px;cursor:pointer;padding:0">{{ ic.Pencil }}</button>
 </div>
-<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:24px;background:var(--color-surface)">
-<span style="display:flex;font-size:18px;color:var(--color-accent-700)">{{ ic.MapPin }}</span>
-<span style="flex:1;min-width:0;font-size:14px">{{ sa.place }}</span>
-<button sc-camel-on-click="{{ sa.maps }}" style="flex:none;height:34px;padding:0 13px;border-radius:999px;border:0;background:var(--color-text);color:var(--color-bg);font:inherit;font-size:12px;font-weight:700;cursor:pointer">Open Maps</button>
+{{ sa.placeRow }}
+<button sc-camel-on-click="{{ sa.join }}" style="height:54px;border-radius:999px;font-family:var(--font-heading);font-size:17px;cursor:pointer;background:{{ sa.joinBg }};color:{{ sa.joinFg }};border:2px solid {{ sa.joinBorder }}">{{ sa.joinLabel }}</button>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-weight:700;font-size:15px">{{ sa.goingLabel }}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ sa.going }}" as="p" hint-placeholder-count="8"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--color-surface);font-size:13px;font-weight:600"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{ p.avBg }};color:{{ p.avFg }}">{{ p.ini }}</span>{{ p.name }}</span></sc-for>
 </div>
-{{ sa.extra }}
+</div>
+{{ sa.people }}
 {{ sa.bed }}
-{{ sa.photos }}
-<sc-if value="{{ sa.hasNotes }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--color-neutral-800);padding:0 4px;text-wrap:pretty">{{ sa.notes }}</div></sc-if>
-<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface)">
-<sc-for list="{{ sa.statuses }}" as="st" hint-placeholder-count="3"><button sc-camel-on-click="{{ st.pick }}" style="flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:{{ st.bg }};color:{{ st.fg }}">{{ st.label }}</button></sc-for>
-</div>
 <sc-if value="{{ sa.hasRooms }}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;flex-direction:column;gap:8px">
 <div style="font-weight:700;font-size:15px">Rooms · pick where you sleep</div>
@@ -774,18 +773,15 @@ textarea.input { min-height: 90px; resize: vertical; }
 </sc-for>
 </div>
 </sc-if>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div style="font-weight:700;font-size:15px">{{ sa.goingLabel }}</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px">
-<sc-for list="{{ sa.going }}" as="p" hint-placeholder-count="8"><span style="display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--color-surface);font-size:13px;font-weight:600"><span style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{ p.avBg }};color:{{ p.avFg }}">{{ p.ini }}</span>{{ p.name }}</span></sc-for>
+<sc-if value="{{ sa.hasNotes }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:var(--color-neutral-800);padding:0 4px;text-wrap:pretty">{{ sa.notes }}</div></sc-if>
+{{ sa.extra }}
+{{ sa.files }}
+<div style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--color-surface)">
+<sc-for list="{{ sa.statuses }}" as="st" hint-placeholder-count="3"><button sc-camel-on-click="{{ st.pick }}" style="flex:1;height:36px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:{{ st.bg }};color:{{ st.fg }}">{{ st.label }}</button></sc-for>
 </div>
-</div>
-<button sc-camel-on-click="{{ sa.join }}" style="height:54px;border-radius:999px;font-family:var(--font-heading);font-size:17px;cursor:pointer;background:{{ sa.joinBg }};color:{{ sa.joinFg }};border:2px solid {{ sa.joinBorder }}">{{ sa.joinLabel }}</button>
-{{ sa.people }}
-{{ sa.move }}
 {{ sa.arrive }}
 {{ sa.pin }}
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button sc-camel-on-click="{{ sa.edit }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Pencil }} Edit</button><button sc-camel-on-click="{{ sa.remove }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Trash2 }} Delete</button></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button sc-camel-on-click="{{ sa.toIdeas }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Lightbulb }} Move to Ideas</button><button sc-camel-on-click="{{ sa.remove }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:999px;border:1px solid var(--color-divider);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Trash2 }} Delete</button></div>
 </div>
 </sc-if>
 
@@ -846,10 +842,11 @@ textarea.input { min-height: 90px; resize: vertical; }
 {{ typeBox }}
 {{ timeForm }}
 
-<input value="{{ f.notes }}" sc-camel-on-change="{{ on.notes }}" placeholder="{{ notesPh }}"  style="height:52px;border-radius:999px;border:1px solid var(--color-divider);background:var(--color-surface);padding:0 18px;font:inherit;font-size:16px;color:var(--color-text);min-width:0">
+{{ notesBox }}
 <sc-if value="{{ notStay }}" hint-placeholder-val="{{ true }}"><div style="display:flex">{{ listChip }}</div></sc-if>
 <div style="font-weight:700;font-size:14px">Who joins</div>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ joinChips }}" as="c" hint-placeholder-count="2"><button sc-camel-on-click="{{ c.pick }}" style="height:38px;padding:0 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:{{ c.bg }};color:{{ c.fg }};border:2px solid {{ c.border }}">{{ c.label }}</button></sc-for></div>
+{{ whoBox }}
 {{ clashBox }}
 <button sc-camel-on-click="{{ saveAct }}" style="height:54px;border:0;border-radius:999px;background:var(--color-accent);color:var(--color-bg);font-family:var(--font-heading);font-size:17px;cursor:pointer">{{ actCta }}</button>
 <sc-if value="{{ isNewAct }}" hint-placeholder-val="{{ true }}"><button sc-camel-on-click="{{ saveActToIdeas }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;border:2px dashed var(--color-neutral-400);background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--color-text);cursor:pointer">{{ ic.Lightbulb }} No day yet? Save as an idea</button></sc-if>
@@ -953,7 +950,7 @@ const h=(...a)=>React.createElement(...a);
 const HERE={nimman:['Nimman',[18.7980,98.9675]],oldcity:['Old City',[18.7880,98.9855]]};
 const FILTERS=[['short','Short walk · 5 min'],['walk','Walkable · 15 min'],['group','Fits a big group'],['park','Has parking']];
 const far=(p,q)=>{const x=(q[1]-p[1])*105.3,y=(q[0]-p[0])*111;return Math.sqrt(x*x+y*y)};
-const HOURS=Array.from({length:24},(_,i)=>String(i).padStart(2,'0')),QUARTERS=['00','15','30','45'];
+const HOURS=Array.from({length:24},(_,i)=>String(i).padStart(2,'0')),QUARTERS=['00','15','30','45'],MINUTES=Array.from({length:60},(_,i)=>String(i).padStart(2,'0'));
 // ลิงก์ Google Maps : ดึงลิงก์จากข้อความ อ่านชื่อร้านและพิกัด
 const MAPS_RE=/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps\/|maps\.google\.[a-z.]+\/|(www\.)?google\.[a-z.]+\/maps)/i,SHORT_RE=/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\/[\w-]{6,}/i;
 const linkIn=t=>(String(t||'').match(/https?:\/\/\S+/)||[''])[0].replace(/^http:/,'https:').slice(0,500);
@@ -1112,14 +1109,14 @@ class Component extends DCLogic {
     return h('svg',{viewBox:'0 0 960 500',style:{display:'block',width:'100%',height:'auto'}},h('path',{d:M.sph,fill:'var(--color-neutral-100)'}),...M.c.map(c=>{const id=String(c[0]),sel=s.selC==id;return h('path',{key:id,d:c[2],fill:id==s.info.country?'var(--color-accent)':visited.includes(id)?'var(--color-accent-2)':'var(--color-neutral-300)',stroke:sel?'var(--color-text)':'var(--color-neutral-100)',strokeWidth:sel?1.8:.6,style:{cursor:'pointer'},onClick:()=>this.setState({selC:sel?'':id})},h('title',null,c[1]))}))}
   actRow(a){const c=CAT[a.cat]||CAT.Sightseeing,me=this.state.me;return{time:a.s,name:a.n,sub:[this.tr(a),(a.pl||'').startsWith('http')?'Map link':this.generic(a)?'':a.pl.split(',')[0],this.noBed(a).length?'⚠️ '+this.noBed(a).length+' without a bed':'',a.cat=='Transit'&&a.early?'Be there '+this.beBy(a):'',a.cat=='Shopping'?((n=>n?'🛍️ '+n+' to buy':'')(this.state.items.filter(i=>i.act==a.id&&!i.got&&!i.by).length)):''].filter(Boolean).join(' · '),icon:this.icon(this.actIcon(a)),icBg:c[0],icFg:c[1],going:a.who.length+' going',mine:a.who.includes(me),single:true,vote:false,open:()=>this.setState({sheet:{t:'act',id:a.id}})}}
   vote(id){const s=this.state,a=s.acts.find(x=>x.id==id);if(!a||!a.g)return;const key=a.g+':'+s.me;this.write([a.votes.includes(s.me)?del('vote',key):put('vote',key,{act:id})])}
-  openAct(a,def,list){this.sheet({t:'addAct',id:a&&a.id},a?{name:a.n,day:a.d,time:a.s,end:a.e||'',place:this.linkOf(a),cat:a.cat,notes:(a.hotel?[a.notes]:[a.notes,a.cinote]).filter(Boolean).join(' · '),list:!a.hotel&&a.ci?'1':'',ad:a.ed||a.d,...this.transitDefaults(a),join:a.optin?'optin':'all'}:{day:def,time:'',cat:'Sightseeing',join:'all',list:list?'1':''})}
+  openAct(a,def,list){this.sheet({t:'addAct',id:a&&a.id},a?{name:a.n,day:a.d,time:a.s,end:a.e||'',place:this.linkOf(a),cat:a.cat,notes:(a.hotel?[a.notes]:[a.notes,a.cinote]).filter(Boolean).join(' · '),files:(a.files||[]).map(x=>({...x})),gone:[],list:!a.hotel&&a.ci?'1':'',ad:a.ed||a.d,...this.transitDefaults(a),join:a.optin?'optin':'all',who:[]}:{day:def,time:'',cat:'Sightseeing',join:'all',list:list?'1':''})}
   linkOf(a){return a.url||(/^https?:/.test(a.pl||'')?a.pl:'')}
   actForm(){const f=this.state.f,sh=this.state.sheet||{};if(!(f.name||'').trim())return null;const hotel=f.cat=='Hotel',old=sh.id&&this.state.acts.find(x=>x.id==sh.id),link=linkIn(f.place),was=old?this.linkOf(old):'';
     const found=(this.state.link||{}).found,geo=link&&((found&&found.url==link&&found.geo)||parseMaps(link).geo);let where;
     if(!old)where={pl:'',url:link,...(geo?{geo}:{})};
     else if(link==was)where={pl:old.pl||'',url:old.url||''};
     else{const text=/^https?:/.test(old.pl||'')?'':old.pl||'';where={pl:link?'':text,url:link,...(geo?{geo}:link&&was?{geo:null}:{})}}
-    return{n:f.name.trim().slice(0,120),cat:f.cat,...where,notes:(f.notes||'').trim().slice(0,1000),...(hotel?{}:{ci:f.list?(old&&!old.hotel&&old.ci)||'Booking':'',cinote:''}),optin:f.join=='optin'}}
+    return{n:f.name.trim().slice(0,120),cat:f.cat,...where,notes:(f.notes||'').trim().slice(0,1000),files:(f.files||[]).map(({id,n,t})=>({id,n,t})),...(hotel?{}:{ci:f.list?(old&&!old.hotel&&old.ci)||'Booking':'',cinote:''}),optin:f.join=='optin'}}
   openUrl(u){window.open(u,'_blank','noopener')}
   async copy(t,msg){try{await navigator.clipboard.writeText(t);this.say(msg)}catch(e){window.prompt('Copy this',t)}}
   async saveQr(src){try{const b=await(await fetch(src)).blob(),file=new File([b],'promptpay.'+(b.type.split('/')[1]||'png'),{type:b.type});
@@ -1131,7 +1128,7 @@ class Component extends DCLogic {
   lnk(label,url){return h('a',{href:url,target:'_blank',rel:'noopener',style:{display:'inline-flex',alignItems:'center',minHeight:38,padding:'0 14px',borderRadius:999,border:'1px solid var(--color-divider)',color:'var(--color-text)',fontSize:13,fontWeight:700,textDecoration:'none'}},label)}
   time24(label,value,onChange){const[hh,mm]=value?value.split(':'):['',''];
     const pick=(name,cur,values,ph,off,fn)=>h('select',{'aria-label':label+' '+name,value:cur,disabled:off,onChange:e=>fn(e.target.value),style:{height:44,minWidth:72,borderRadius:999,border:'1px solid var(--color-divider)',background:'var(--color-bg)',padding:'0 12px',font:'inherit',fontSize:16,color:'var(--color-text)',opacity:off?.5:1}},h('option',{value:'',disabled:true},ph),values.map(v=>h('option',{key:v,value:v},v)));
-    return h('span',{role:'group','aria-label':label+' (24-hour)',style:{display:'flex',alignItems:'center',gap:6}},pick('hour',hh,HOURS,'HH',false,v=>onChange(v+':'+(mm||'00'))),h('b',null,':'),pick('minute',mm,mm&&!QUARTERS.includes(mm)?[...QUARTERS,mm].sort():QUARTERS,'MM',!hh,v=>onChange(hh+':'+v)))}
+    return h('span',{role:'group','aria-label':label+' (24-hour)',style:{display:'flex',alignItems:'center',gap:6}},pick('hour',hh,HOURS,'HH',false,v=>onChange(v+':'+(mm||'00'))),h('b',null,':'),pick('minute',mm,MINUTES,'MM',!hh,v=>onChange(hh+':'+v)))}
   cats(){return [...Object.keys(CATICON),...this.state.types.filter(t=>!CATICON[t])]}
   catIcon(c){return CATICON[c]||'Tag'}
   actIcon(a){return a.cat=='Transit'?MODES.find(m=>m[0]==modeOf(a))[2]:this.catIcon(a.cat)}
@@ -1149,20 +1146,46 @@ class Component extends DCLogic {
   setLink(v){clearTimeout(this._lt);const url=linkIn(v),say=(note,extra)=>this.setState(x=>({link:{...(x.link||{}),note,...(extra||{})}}));this.setF('place',v);
     if(!v.trim())return say('');if(!MAPS_RE.test(url))return say('That doesn’t look like a Google Maps link');
     const sheet=this.state.sheet,done=full=>{const p=parseMaps(full);if(this.state.sheet!==sheet||linkIn(this.state.f.place)!==url)return;
-      if(p.name){this.setF('name',p.name);say('Name updated from Google Maps',{found:{url,geo:p.geo}})}else say('Link added. Couldn’t read the name, so please type it.',{found:{url,geo:p.geo}})};
+      say('Link added',{found:{url,geo:p.geo}})};
     if(!SHORT_RE.test(url))return done(url);
-    say('Getting the name from Google Maps…');this._lt=setTimeout(()=>this.resolveLink(url).then(done).catch(()=>done(url)),500)}
+    say('Reading the link…');this._lt=setTimeout(()=>this.resolveLink(url).then(done).catch(()=>done(url)),500)}
   searchUrl(n,cat){return'https://www.google.com/maps/search/?api=1&query='+this.mapQ({n,pl:'',cat})}
   async pasteLink(apply){let t='';try{t=await navigator.clipboard.readText()}catch(e){return this.say('Couldn’t read the clipboard. Paste the link in the box.')}
     if(!MAPS_RE.test(linkIn(t)))return this.say('Copy a Google Maps link first');return apply(t)}
   // ปุ่มค้นหาชื่อใน Google Maps แล้ววางลิงก์ของร้านที่ถูกต้องกลับมา
-  findBtns(n,cat,apply,off){return h('div',{style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',flexWrap:'wrap',gap:8}},(n||'').trim()?this.lnk('1 · Find in Google Maps',this.searchUrl(n.trim(),cat)):null,this.btn((n||'').trim()?'2 · Paste copied link':'Paste copied link',true,()=>this.pasteLink(apply))),
-    h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'In Google Maps choose the right place, tap Share, then Copy. Come back here and paste.'))}
-  // หน้ารายละเอียด/ไอเดียที่ยังไม่มีลิงก์ : วางแล้วบันทึกลิงก์และชื่อทันที
-  findBox(it,kind){if(it.cat=='Transit'||this.linkOf(it))return null;return h('div',{key:'find'+it.id,role:'group','aria-label':'Set the exact place',style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontWeight:700,fontSize:14}},'Set the exact place'),this.findBtns(it.n,it.cat,t=>this.applyLink(it,kind,t)))}
-  async applyLink(it,kind,text){const url=linkIn(text);this.say('Getting the name from Google Maps…');const full=SHORT_RE.test(url)?await this.resolveLink(url).catch(()=>url):url,p=parseMaps(full),s=this.state,now=s[kind=='act'?'acts':'wish'].find(x=>x.id==it.id);if(!now)return;
-    const next={...now,n:p.name||now.n,pl:'',url,...(p.geo?{geo:p.geo}:{})},from=this.placeKey(now),to=this.placeKey(next),move=from!=to&&![...s.acts,...s.wish].some(x=>x.id!=it.id&&this.placeKey(x)==from);
-    return this.write([patch(kind,it.id,{n:next.n,pl:'',url,...(p.geo?{geo:p.geo}:{})}),...(move?s.photos.filter(x=>x.k==from).map(x=>patch('photo',x.id,{k:to})):[])],p.name?'Updated: '+p.name:'Link saved. Couldn’t read the name, so it stays the same.')}
+  // ไฟล์แนบ (PDF / รูป) : เก็บเป็นแถว image ชื่อ att:...
+  async addFiles(e){const list=Array.from(e.target.files||[]);e.target.value='';const cur=this.state.f.files||[],out=[...cur];
+    for(const file of list){if(out.length>=4){this.say('Up to 4 files per activity');break}
+      const pdf=file.type=='application/pdf'||/\.pdf$/i.test(file.name);let src;
+      try{if(pdf){if(file.size>1000000){this.say(file.name+' is over 1 MB. Try a smaller PDF or a screenshot.');continue}src=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).replace(/^data:[^;]*;/,'data:application/pdf;'));r.onerror=no;r.readAsDataURL(file)})}
+        else src=await shrink(file,1600)}catch(x){this.say('Could not read '+file.name);continue}
+      out.push({id:'att:'+uid('f'),n:file.name.slice(0,60),t:pdf?'pdf':'img',src})}
+    this.setF('files',out)}
+  dropFile(x){const f=this.state.f;this.setState({f:{...f,files:(f.files||[]).filter(y=>y.id!=x.id),gone:x.src?f.gone:[...(f.gone||[]),x.id]}})}
+  fileOps(){const f=this.state.f;return[...(f.files||[]).filter(x=>x.src).map(x=>put('image',x.id,{image:x.src})),...(f.gone||[]).map(id=>del('image',id))]}
+  notesBox(ph,withFiles){const f=this.state.f,files=f.files||[],ok=files.length<4;
+    return h('div',{key:'notes',style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',gap:8,alignItems:'center'}},
+        h('input',{value:f.notes||'',placeholder:ph,'aria-label':ph,onChange:e=>this.setF('notes',e.target.value),style:{...FIELD,height:52,flex:1,background:'var(--color-surface)',padding:'0 18px'}}),
+        !withFiles?null:h('label',{role:'button','aria-label':'Attach a PDF or photo (booking, ticket)',title:'Attach a PDF or photo',style:{flex:'none',width:52,height:52,display:'flex',alignItems:'center',justifyContent:'center',borderRadius:'50%',fontSize:22,cursor:ok?'pointer':'default',opacity:ok?1:.4,border:'1px solid var(--color-divider)',background:'var(--color-surface)'}},this.icon('Plus'),
+          h('input',{type:'file',accept:'application/pdf,image/*',multiple:true,disabled:!ok,onChange:e=>this.addFiles(e),style:{position:'absolute',width:1,height:1,opacity:0}}))),
+      files.map(x=>h('div',{key:x.id,style:{display:'flex',alignItems:'center',gap:8,padding:'6px 6px 6px 14px',borderRadius:999,background:'var(--color-surface)',fontSize:13,fontWeight:600}},this.icon(x.t=='pdf'?'FileText':'Image'),h('span',{style:{flex:1,minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}},x.n),this.btn('Remove',false,()=>this.dropFile(x),{minHeight:32,fontSize:12,background:'var(--color-bg)'}))),
+      files.length||!withFiles?null:h('div',{style:{fontSize:11,color:'var(--color-neutral-700)'}},'Tap + to attach a booking or ticket (PDF or photo, up to 4).'))}
+  async openFile(x){const u=(this._fu||(this._fu={}));if(x.t!='pdf')return this.showImage(x.id);
+    if(u[x.id])return;this.say('Loading '+x.n+'…');try{const r=await this.rpc('tt_image',{p_id:x.id});if(!r.image)throw 0;const bin=atob(r.image.split(',')[1]),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);u[x.id]=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));this.setState({tick:Date.now()})}catch(e){this.say('That file is not available')}}
+  filesBox(a){const L=a.files||[];if(!L.length)return null;const u=this._fu||{},st={display:'inline-flex',alignItems:'center',gap:8,minHeight:40,padding:'0 14px',borderRadius:999,border:'1px solid var(--color-divider)',background:'var(--color-surface)',color:'var(--color-text)',font:'inherit',fontSize:13,fontWeight:700,textDecoration:'none',cursor:'pointer'};
+    return h('div',{key:'files'+a.id,role:'group','aria-label':'Attached files',style:{display:'flex',flexWrap:'wrap',gap:8}},L.map(x=>u[x.id]?h('a',{key:x.id,href:u[x.id],target:'_blank',rel:'noopener',style:st},this.icon('FileText'),'Open PDF · '+x.n):h('button',{key:x.id,type:'button',onClick:()=>this.openFile(x),style:st},this.icon(x.t=='pdf'?'FileText':'Image'),x.n)))}
+  roundBtn(label,icon,onClick,href,dark){const st={flex:'none',width:36,height:36,display:'inline-flex',alignItems:'center',justifyContent:'center',borderRadius:'50%',fontSize:17,cursor:'pointer',textDecoration:'none',border:dark?0:'1px solid var(--color-divider)',background:dark?'var(--color-text)':'var(--color-bg)',color:dark?'var(--color-bg)':'var(--color-text)',padding:0,font:'inherit'};
+    return href?h('a',{href,target:'_blank',rel:'noopener','aria-label':label,title:label,style:st},this.icon(icon)):h('button',{type:'button','aria-label':label,title:label,onClick,style:st},this.icon(icon))}
+  findBtns(n,cat,apply){return h('div',{style:{display:'flex',flexDirection:'column',gap:6}},h('div',{style:{display:'flex',alignItems:'center',gap:8}},(n||'').trim()?this.roundBtn('Find in Google Maps','MapPin',null,this.searchUrl(n.trim(),cat),true):null,this.roundBtn('Paste copied link','ClipboardPaste',()=>this.pasteLink(apply))),
+    h('div',{style:{fontSize:11,lineHeight:1.35,color:'var(--color-neutral-700)'}},'In Google Maps choose the right place, tap Share, then Copy. Come back here and paste.'))}
+  placeRow(it,kind,text){const has=it.cat=='Transit'||this.linkOf(it);
+    return h('div',{key:'place'+it.id,role:'group','aria-label':'Place',style:{display:'flex',flexDirection:'column',gap:6,padding:'12px 14px',borderRadius:24,background:'var(--color-surface)'}},
+      h('div',{style:{display:'flex',gap:10,alignItems:'center'}},h('span',{style:{display:'flex',fontSize:18,color:'var(--color-accent-700)'}},this.icon('MapPin')),h('span',{style:{flex:1,minWidth:0,fontSize:14}},text),
+        has?h('button',{type:'button',onClick:()=>this.openUrl(this.mapUrl(it)),style:{flex:'none',height:34,padding:'0 13px',borderRadius:999,border:0,background:'var(--color-text)',color:'var(--color-bg)',font:'inherit',fontSize:12,fontWeight:700,cursor:'pointer'}},'Open Maps'):h(React.Fragment,null,this.roundBtn('Find in Google Maps','MapPin',null,this.searchUrl((it.n||'').trim(),it.cat),true),this.roundBtn('Paste copied link','ClipboardPaste',()=>this.pasteLink(t=>this.applyLink(it,kind,t))))),
+      has?null:h('div',{style:{fontSize:11,lineHeight:1.35,color:'var(--color-neutral-700)'}},'In Google Maps choose the right place, tap Share, then Copy. Come back here and paste.'))}
+  async applyLink(it,kind,text){const url=linkIn(text);this.say('Saving the link…');const full=SHORT_RE.test(url)?await this.resolveLink(url).catch(()=>url):url,p=parseMaps(full),s=this.state,now=s[kind=='act'?'acts':'wish'].find(x=>x.id==it.id);if(!now)return;
+    const next={...now,pl:'',url,...(p.geo?{geo:p.geo}:{})},from=this.placeKey(now),to=this.placeKey(next),move=from!=to&&![...s.acts,...s.wish].some(x=>x.id!=it.id&&this.placeKey(x)==from);
+    return this.write([patch(kind,it.id,{pl:'',url,...(p.geo?{geo:p.geo}:{})}),...(move?s.photos.filter(x=>x.k==from).map(x=>patch('photo',x.id,{k:to})):[])],'Google Maps link saved')}
   async resolveLink(url){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);
     try{const k=CFG.supabaseKey,hd={'Content-Type':'application/json',apikey:k};if(k.startsWith('eyJ'))hd.Authorization='Bearer '+k;
       const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/functions/v1/maps-link',{method:'POST',headers:hd,signal:ctl.signal,body:JSON.stringify({code:CFG.tripCode,pin:this.pin,url})}),j=await r.json();
@@ -1173,8 +1196,8 @@ class Component extends DCLogic {
   // ---------- เวลาแนะนำ และเวลาชนกัน ----------
   // เลือกเวลาเอง : ฝั่งเริ่มและฝั่งจบ ช่วงที่มีแผนแล้วแสดงสีเทา (ยังกดได้)
   timeRange(day,exceptId,start,end,onChange,one){const busy=this.state.acts.filter(a=>a.d==day&&a.id!=exceptId).map(a=>({a,from:mn(a.s),to:this.endOf(a)})),soft='var(--color-neutral-700)';
-    const at=(m,isEnd)=>busy.filter(b=>isEnd?m>b.from&&m<=b.to:m+15>b.from&&m<b.to);
-    const side=(label,value,isEnd)=>{const[hh,mm]=value?value.split(':'):['',''],slot=QUARTERS.includes(mm)?mm:'00';
+    const step=one?1:15,at=(m,isEnd)=>busy.filter(b=>isEnd?m>b.from&&m<=b.to:m+step>b.from&&m<b.to);
+    const side=(label,value,isEnd)=>{const[hh,mm]=value?value.split(':'):['',''],slot=one?(mm||'00'):QUARTERS.includes(mm)?mm:'00';
       const pick=t=>{if(one)return onChange(t);if(isEnd)return onChange(start,t);let e=end;if(start&&end&&end>start){const x=Math.ceil((mn(t)+mn(end)-mn(start))/15)*15;if(x<1440)e=addMin(t,x-mn(t))}onChange(t,e)};
       const col=(part,values,cur,focus,isBusy,fn,off)=>h('div',{role:'listbox','aria-label':label+' '+part,'aria-disabled':off,ref:el=>{if(el&&!el.dataset.set){el.dataset.set='1';const t=el.querySelector('[data-focus]');if(t)el.scrollTop=t.offsetTop-80}},style:{position:'relative',flex:1,minWidth:0,height:200,overflowY:'auto',overscrollBehavior:'contain',display:'flex',flexDirection:'column',gap:4,padding:4,borderRadius:20,background:'var(--color-bg)',border:'1px solid var(--color-divider)',scrollbarWidth:'none',opacity:off?.5:1}},
         values.map(v=>{const on=v===cur,b=!off&&isBusy(Number(v));return h('button',{key:v,type:'button',role:'option','aria-selected':on,'data-booked':b?'1':undefined,'data-focus':v===(cur||focus)?'1':undefined,'aria-label':v+(b?' (booked)':''),disabled:off,onClick:()=>fn(v),style:{flex:'none',height:36,borderRadius:999,border:on?'2px solid var(--color-text)':'0',background:on?'var(--color-text)':b?'var(--color-neutral-300)':'transparent',color:on?'var(--color-bg)':b?'var(--color-neutral-600)':'var(--color-text)',boxShadow:on&&b?'inset 0 0 0 2px var(--color-neutral-400)':'none',font:'inherit',fontSize:16,fontWeight:on?700:500,cursor:off?'default':'pointer'}},v)}));
@@ -1184,7 +1207,7 @@ class Component extends DCLogic {
         h('div',{style:{fontWeight:700,fontSize:14,minHeight:20}},label,isEnd&&!one?h('span',{style:{fontWeight:500,color:soft}},' (optional)'):null),
         h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',minHeight:32}},h('span',{style:{fontFamily:'var(--font-heading)',fontSize:22,color:value?'var(--color-text)':'var(--color-neutral-500)'}},value||'--:--'),isEnd&&value&&!one?this.btn('Clear',false,()=>onChange(start,''),{minHeight:30,fontSize:12,padding:'0 10px'}):null),
         h('div',{'aria-hidden':true,style:{display:'flex',gap:6,fontSize:11,color:soft,textAlign:'center'}},h('span',{style:{flex:1}},'Hour'),h('span',{style:{flex:1}},'Min')),
-        h('div',{style:{display:'flex',gap:6}},col('hour',HOURS,hh,isEnd&&start?start.slice(0,2):'08',overlap,v=>pick(v+':'+slot)),col('minute',QUARTERS,mm,'00',i=>at(Number(hh)*60+i,isEnd).length>0,v=>pick(hh+':'+v),!hh)),
+        h('div',{style:{display:'flex',gap:6}},col('hour',HOURS,hh,isEnd&&start?start.slice(0,2):'08',overlap,v=>pick(v+':'+slot)),col('minute',one?MINUTES:QUARTERS,mm,'00',i=>at(Number(hh)*60+i,isEnd).length>0,v=>pick(hh+':'+v),!hh)),
         taken.length?h('div',{style:{fontSize:12,color:soft}},'Booked: '+taken.map(b=>b.a.n).join(', ')):null)};
     if(one)return h('div',{key:'one'+one.label,style:{display:'flex',flexDirection:'column',gap:6}},h('div',{style:{display:'flex'}},side(one.label,start,!!one.end)));
     return h('div',{key:'range'+(exceptId||''),style:{display:'flex',flexDirection:'column',gap:8}},h('div',{style:{display:'flex',gap:12,alignItems:'flex-start'}},side('Start time',start,false),side('End time',end,true)),
@@ -1215,10 +1238,13 @@ class Component extends DCLogic {
       if(key){const v=this.stayNow(key),err=this.stayCheck(v);if(err)return{error:err};times=this.stayFields(v)}
       else if(f.cat=='Transit'){times=this.transitFields(old);if(times.error)return times}
       else{if(!f.day||!f.time)return{error:'Pick a day and start time'};const e=f.end&&f.end!=f.time?f.end:'',ed=e&&e<f.time?this.shift(f.day,1):'';times={d:f.day,s:f.time,e,ed,hotel:false,od:'',ot:'',rooms:[]}}
-      const id=sh.id||(this._newId||(this._newId=uid('a'))),n={...(old||{st:'up',g:''}),...a,...times,id,who:old?old.who:a.optin?[]:all,votes:old?old.votes:[]};
+      const custom=f.join=='custom'?(f.who||[]).filter(m=>all.includes(m)):null;if(custom&&!custom.length)return{error:'Pick at least one person'};
+      const id=sh.id||(this._newId||(this._newId=uid('a'))),n={...(old||{st:'up',g:''}),...a,...times,id,who:custom||(old?old.who:a.optin?[]:all),votes:old?old.votes:[]};
+      if(custom)n.optin=true;
       // เปลี่ยนชื่อ/ลิงก์ : ย้ายรูปของสถานที่ตามไปด้วย
       const from=old&&this.placeKey(old),to=this.placeKey(n),keep=from&&from!=to&&![...s.acts,...s.wish].some(x=>x.id!=id&&this.placeKey(x)==from),ops=keep?s.photos.filter(x=>x.k==from).map(x=>patch('photo',x.id,{k:to})):[];
-      ops.push(...this.shopOps(id,n.cat,true));
+      if(custom){const cur=old?old.who:[];custom.forEach(m=>{if(!cur.includes(m)||!old)ops.push(put('rsvp',id+':'+m,{in:true}))});cur.filter(m=>!custom.includes(m)).forEach(m=>{ops.push(put('rsvp',id+':'+m,{in:false}));if(n.rooms&&n.rooms.some(r=>r.who&&r.who.includes(m)))ops.push(del('room',id+':'+m))})}
+      ops.push(...this.shopOps(id,n.cat,true),...this.fileOps());
       return{n,old,isNew:!old,ops,msg:old?'Saved':'Added to '+dayL(n.d)}}
     const m=s.moving,a=m&&s.acts.find(x=>x.id==m.id);if(!a||!m.t)return{error:'Pick a start time'};
     const e=m.e&&m.e!=m.t?m.e:'',n={...a,d:m.d,s:m.t,e,ed:e&&e<m.t?this.shift(m.d,1):''};
@@ -1496,21 +1522,24 @@ class Component extends DCLogic {
         cancel:()=>{if(window.confirm('Remove this payment? The balance goes back.'))this.save([del('pay',p.id),del('image','slip:'+p.id)],'Payment removed')}}}}
     // act sheet
     let sa={};if(sheet.t=='act'){const a=s.acts.find(x=>x.id==sheet.id);if(a){const c=CAT[a.cat]||CAT.Sightseeing,inn=a.who.includes(s.me),link=/^https:\/\//.test(a.pl||'');
-      sa={name:a.n,when:DOWL[pD(a.d).getDay()]+', '+shortD(a.d)+' · '+this.tr(a),place:link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet'),notes:this.linked([a.notes,!a.hotel&&a.cinote].filter(Boolean).join(' · ')),extra:h(React.Fragment,null,this.findBox(a,'act'),this.extraBox(a)),hasNotes:!!(a.notes||(!a.hotel&&a.cinote)),icon:this.icon(this.actIcon(a)),icBg:c[0],icFg:c[1],
-        maps:()=>this.openUrl(this.mapUrl(a)),bed:this.bedBox(a),photos:this.photoBox(a),people:this.peopleBox(a),move:this.moveBox(a),pin:this.pinCard(a,'act'),arrive:this.arriveCard(a.id,a.n,a.who.length),
+      sa={name:a.n,when:DOWL[pD(a.d).getDay()]+', '+shortD(a.d)+' · '+this.tr(a),place:link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet'),notes:this.linked([a.notes,!a.hotel&&a.cinote].filter(Boolean).join(' · ')),placeRow:this.placeRow(a,'act',link?'Map link':a.pl||(a.url?'Google Maps link saved':'No place yet')),extra:this.extraBox(a),hasNotes:!!(a.notes||(!a.hotel&&a.cinote)),icon:this.icon(this.actIcon(a)),icBg:c[0],icFg:c[1],
+        maps:()=>this.openUrl(this.mapUrl(a)),bed:this.bedBox(a),people:this.peopleBox(a),pin:this.pinCard(a,'act'),arrive:this.arriveCard(a.id,a.n,a.who.length),
         statuses:[['up','Upcoming'],['now','Happening'],['done','Done']].map(([v,l])=>({label:l,bg:a.st==v?'var(--color-text)':'transparent',fg:a.st==v?'var(--color-bg)':'var(--color-neutral-800)',pick:()=>this.write([patch('act',a.id,{st:v})])})),
         hasRooms:!!a.rooms,rooms:(a.rooms||[]).map(r=>{const inR=r.who.includes(s.me),full=r.who.length>=r.cap&&!inR;return{no:this.roomName(r),cnt:r.who.length+'/'+r.cap+' beds',names:r.who.length?r.who.map(p=>p==s.me?'You':this.P(p).name).join(', '):'Empty',label:inR?'Leave':full?'Full':'Stay here',bg:inR?'transparent':full?'var(--color-neutral-200)':'var(--color-accent-2-700)',fg:inR?'var(--color-text)':full?'var(--color-neutral-700)':'var(--color-neutral-100)',op:full?.6:1,
           act:()=>{if(full)return;const k=a.id+':'+s.me;this.write([inR?del('room',k):put('room',k,{room:r.no}),...(!inR&&!inn?[a.g?put('vote',a.g+':'+s.me,{act:a.id}):put('rsvp',k,{in:true})]:[])],inR?'':'You’re in '+r.no)}}}),
         going:a.who.map(p=>{const x=this.av(this.P(p));return{...x,name:p==s.me?'You':x.name}}),goingLabel:a.g?'Voted for this ('+a.who.length+')':'Who’s going ('+a.who.length+')',
         joinLabel:a.g?(inn?'Remove my vote':'Vote for this'):(inn?'I’ll skip this one':'Count me in'),joinBg:inn?'transparent':'var(--color-accent)',joinFg:inn?'var(--color-text)':'var(--color-bg)',joinBorder:inn?'var(--color-divider)':'var(--color-accent)',
         join:()=>{if(a.rooms&&!inn)this.say('Now pick your room');return this.setGoing(a,[s.me],!inn,a.rooms&&!inn?'Now pick your room':'')},
-        edit:()=>this.openAct(a),
-        remove:()=>{if(window.confirm('Delete “'+a.n+'” for everyone?'))this.save([...this.leaveOps(a),del('act',a.id),del('ci',a.id)],'Activity deleted')}}}}
+        edit:()=>{this.setState({stay:null,moving:null});this.openAct(a)},toIdeas:()=>this.toIdeas(a),files:this.filesBox(a),
+        remove:()=>{if(window.confirm('Delete “'+a.n+'” for everyone?'))this.save([...this.leaveOps(a),del('act',a.id),del('ci',a.id),...(a.files||[]).map(x=>del('image',x.id))],'Activity deleted')}}}}
     const w0=sheet.t=='sched'?s.wish.find(x=>x.id==sheet.id):null;
-    const ss=w0?{name:'“'+w0.n+'”',sub:[durL(w0.dur||90),(w0.pl||'').startsWith('http')?'Map link':w0.pl].filter(Boolean).join(' · '),endNote:f.time&&!f.end&&w0.cat!='Hotel'?'No end time picked · ends around '+addMin(f.time,w0.dur||90):'',maps:this.linkOf(w0)||w0.cat=='Transit'?this.lnk('Google Maps',this.mapUrl(w0)):this.findBox(w0,'wish'),photos:this.photoBox(w0),pin:this.pinCard(w0,'wish'),remove:()=>{if(window.confirm('Delete this idea?'))this.save([del('wish',w0.id)],'Idea deleted')}}:{};
+    const ss=w0?{name:'“'+w0.n+'”',sub:[durL(w0.dur||90),(w0.pl||'').startsWith('http')?'Map link':w0.pl].filter(Boolean).join(' · '),endNote:f.time&&!f.end&&w0.cat!='Hotel'?'No end time picked · ends around '+addMin(f.time,w0.dur||90):'',maps:this.placeRow(w0,'wish',(w0.pl||'').startsWith('http')?'Map link':w0.pl||(w0.url?'Google Maps link saved':'No place yet')),pin:this.pinCard(w0,'wish'),remove:()=>{if(window.confirm('Delete this idea?'))this.save([del('wish',w0.id)],'Idea deleted')}}:{};
     const dayChips=this.chips('day',tdays.map(d=>({v:d,label:DOW[pD(d).getDay()]+' '+pD(d).getDate()})),f.day);
     const catChips=this.chips('cat',this.cats().map(k=>({v:k,label:k,icon:this.icon(this.catIcon(k))})),f.cat);
-    const joinChips=this.chips('join',[{v:'all',label:'Everyone, opt out'},{v:'optin',label:'Sign up to join'}],f.join);
+    const joinChips=this.chips('join',[{v:'all',label:'Everyone, opt out'},{v:'optin',label:'Sign up to join'},{v:'custom',label:'Pick people'}],f.join),
+      whoBox=f.join=='custom'?h('div',{key:'who',role:'group','aria-label':'Pick who joins',style:{display:'flex',flexDirection:'column',gap:8,padding:14,borderRadius:24,background:'var(--color-surface)'}},h('div',{style:{fontSize:12,color:'var(--color-neutral-700)'}},'Tap names. Only they are counted in.'),
+        h('div',{style:{display:'flex',flexWrap:'wrap',gap:6}},s.people.map(p=>{const on=(f.who||[]).includes(p.id);return h(React.Fragment,{key:p.id},this.btn((on?'✓ ':'+ ')+p.name+(p.id==s.me?' (you)':''),on,()=>this.setF('who',on?(f.who||[]).filter(x=>x!=p.id):[...(f.who||[]),p.id]),on?null:{background:'var(--color-bg)'}))})),
+        h('div',{style:{display:'flex',gap:8}},this.btn('Everyone',false,()=>this.setF('who',s.people.map(p=>p.id)),{background:'var(--color-bg)',minHeight:36,fontSize:12}),this.btn('Just me',false,()=>this.setF('who',[s.me]),{background:'var(--color-bg)',minHeight:36,fontSize:12}))):null;
     const editing=sheet.t=='addAct'&&sheet.id,inForm=sheet.t=='addAct'||sheet.t=='sched';
     const expCatChips=this.chips('cat',Object.keys(XCAT).map(k=>({v:k,label:k})),f.cat);
     const payerChips=this.chips('by',s.people.map(p=>({v:p.id,label:p.id==s.me?'Me':p.name})),f.by);
@@ -1552,7 +1581,7 @@ class Component extends DCLogic {
       isPlan:s.tab=='plan',isCheckin:s.tab=='checkin',isMoney:s.tab=='money',isGroup:s.tab=='group',
       planSegs:seg(s.planView,[['timeline','Timeline'],['map','Map'],['calendar','Calendar'],['ideas','Ideas · '+s.wish.length]],'planView'),isMap:s.planView=='map',showDays:s.planView=='timeline'||s.planView=='map',mapBox:s.tab=='plan'&&s.planView=='map'?this.mapView(day):null,nowBtn:this.nowBtn(),bedBanner:this.bedBanner(),
       timeForm:inForm?this.timeForm():null,clashBox:inForm?this.clashBox():null,typeBox:sheet.t=='addAct'||sheet.t=='addIdea'?this.typeBox():null,notStay:f.cat!='Hotel',
-      nameBox,listChip,notesPh,shopNow:s.screen=='trip'?this.shopNow():null,extra:sheet.t=='now'?this.nowView(day):sheet.t=='summary'?this.summaryPanel():null,openSummary:()=>this.sheet({t:'summary'}),pushBanner:this.pushEl(),
+      nameBox,listChip,notesPh,whoBox,notesBox:sheet.t=='addAct'||sheet.t=='addIdea'?this.notesBox(notesPh,sheet.t=='addAct'):null,shopNow:s.screen=='trip'?this.shopNow():null,extra:sheet.t=='now'?this.nowView(day):sheet.t=='summary'?this.summaryPanel():null,openSummary:()=>this.sheet({t:'summary'}),pushBanner:this.pushEl(),
       arriveTrip:s.tab=='group'?this.arriveCard('trip',info.city,s.people.length):null,shareCard:s.tab=='group'?this.shareCard():null,
       isTimeline:s.planView=='timeline',isCalendar:s.planView=='calendar',isIdeas:s.planView=='ideas',
       days,dayItems,dayEmpty:!dayItems.length,dayTitle:DOWL[pD(day).getDay()]+', '+shortD(day),
